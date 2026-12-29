@@ -1,0 +1,4 @@
+# Short addresses for QR codes: tembook.org/WAVE forwards to the page listed.
+# At most 5 letters or digits, so the code fits the smallest QR size.
+# Never remove or reuse a name once its code is printed; change its page instead.
+WAVE  widgets/electron-wavelength/

@@ -38,6 +38,8 @@ jobs:
         env:
           # From the Pages settings: /tem on github.io, empty on a custom domain
           BASE_URL: ${{ steps.pages.outputs.base_path }}
+      - name: Add short links
+        run: uv run python scripts/make_short_links.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _build/html
