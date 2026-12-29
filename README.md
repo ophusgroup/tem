@@ -18,7 +18,7 @@ uv run myst start                       # local site with hot reload
 To build what the deployment builds:
 
 ```bash
-BASE_URL=/tem uv run myst build --html --strict
+uv run myst build --html --strict
 ```
 
 ## Layout
