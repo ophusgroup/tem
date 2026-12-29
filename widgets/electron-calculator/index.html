@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electron wavelength and mass — ITEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../_shared/theme.css">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("tem-standalone-theme");
+    if (t === "dark" || t === "light") document.documentElement.classList.add(t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="tem-standalone-body">
+  <header class="tem-standalone-bar">
+    <h1>Electron wavelength and mass</h1>
+    <div class="tem-standalone-actions">
+      <a class="tem-standalone-link" href="../../chapters/foundations/electrons-as-waves/#sec-electron-wavelength">Chapter &rarr;</a>
+      <button type="button" class="tem-standalone-theme-btn" id="theme-toggle">Theme</button>
+    </div>
+  </header>
+  <main class="tem-standalone-main">
+    <div id="widget"></div>
+  </main>
+  <script type="module">
+    import widget from "./widget.js";
+    widget.render({ el: document.getElementById("widget") });
+
+    const btn = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+    const isDark = () =>
+      root.classList.contains("dark") ||
+      (!root.classList.contains("light") && matchMedia("(prefers-color-scheme: dark)").matches);
+    const syncLabel = () => { btn.textContent = isDark() ? "Light" : "Dark"; };
+    syncLabel();
+    btn.addEventListener("click", () => {
+      const next = isDark() ? "light" : "dark";
+      root.classList.remove("light", "dark");
+      root.classList.add(next);
+      try { localStorage.setItem("tem-standalone-theme", next); } catch (e) {}
+      syncLabel();
+    });
+  </script>
+</body>
+</html>
