@@ -27,6 +27,19 @@ html.dark {
   text-decoration-thickness: 1.5px;
 }
 
+/* The full title does not fit beside the search box on a narrow screen;
+   show the short one there. */
+@media (max-width: 1023px) {
+  .myst-home-link span {
+    font-size: 0;
+  }
+  .myst-home-link span::after {
+    content: "ITEM";
+    font-size: 1.125rem;
+    vertical-align: middle;
+  }
+}
+
 /* ---------- Top-nav links ---------- */
 .myst-top-nav-item {
   font-weight: 500;

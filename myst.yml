@@ -42,7 +42,7 @@ site:
     primary_sidebar_footer: parts/sidebar-footer.md
   options:
     style: ./style.css
-    logo_text: ITEM
+    logo_text: Interactive Transmission Electron Microscopy
     folders: true
     outline_maxdepth: 2
     hide_footer_links: true
