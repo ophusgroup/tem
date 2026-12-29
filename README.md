@@ -1,6 +1,6 @@
 # Interactive Transmission Electron Microscopy (ITEM)
 
-Source of https://ophusgroup.github.io/tem/, built with [MyST](https://mystmd.org) and deployed by `.github/workflows/deploy.yml` on every push to `main`.
+Source of https://tembook.org/, built with [MyST](https://mystmd.org) and deployed by `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Preview
 
