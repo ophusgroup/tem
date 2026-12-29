@@ -196,7 +196,7 @@ project:
     # Tests the site; still at /chapters/sample/ but not in the sidebar
     - file: chapters/sample.md
       hidden: true
-    - file: references.md
+    - file: acknowledgments.md
 site:
   # book-theme v1.4.1, pinned: v2 (Nov 2026) changed the bundle layout that
   # scripts/patch_theme.py edits. Update both together.
