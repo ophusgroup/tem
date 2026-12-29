@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electron wavelength</title>
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0 auto; max-width: 40rem; padding: 1rem; font: 16px/1.4 system-ui, sans-serif; }
+h1 { font-size: 1.25rem; }
+a { color: rgb(204, 0, 0); }
+@media (prefers-color-scheme: dark) { a { color: rgb(255, 63, 63); } }
+</style>
+</head>
+<body>
+<h1>Electron wavelength</h1>
+<div id="widget"></div>
+<p><a href="../../chapters/sample/">Sample chapter</a></p>
+<script type="module">
+import widget from "./widget.js";
+widget.render({ el: document.getElementById("widget") });
+</script>
+</body>
+</html>
