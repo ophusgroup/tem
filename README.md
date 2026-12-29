@@ -29,7 +29,7 @@ uv run myst build --html --strict
 
 ## QR codes
 
-Every page with a QR code has a short address such as `tembook.org/WAVE`, listed in `short-links.txt`. To add one, add a line with a name and the page to that file, then draw the code:
+Every page with a QR code has a short address such as `tembook.org/wave`, listed in `short-links.txt`. To add one, add a line with a name and the page to that file, then draw the code:
 
 ```bash
 uv run scripts/make_qr.py
@@ -39,11 +39,11 @@ Add `--png FOLDER` to also save PNG files for slides. The script checks that eac
 
 ```markdown
 :::{anywidget} ../../widgets/qr-code/widget.js
-{"name": "WAVE"}
+{"name": "wave"}
 :::
 ```
 
-Clicking the button opens large black and white versions to copy or download. A new address works after the next deployment. Never remove or reuse a name once its code is printed.
+Clicking the button opens a large version to copy or download: black in dark mode, white in light mode. A new address works after the next deployment. Never remove or reuse a name once its code is printed.
 
 ## References
 

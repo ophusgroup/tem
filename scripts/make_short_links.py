@@ -2,8 +2,8 @@
 
     uv run python scripts/make_short_links.py    (after myst build --html)
 
-Each name works in capitals, as in the QR code, and in lower case, as people
-type it. Stops with an error if a name is not usable or its page is not built.
+Each name also works in capitals, which the first QR codes used. Stops
+with an error if a name is not usable or its page is not built.
 """
 
 import re
@@ -37,8 +37,8 @@ def read_links():
         if len(line) != 2:
             sys.exit(f"short-links.txt: expected a name and a page: {' '.join(line)}")
         name, page = line
-        if not re.fullmatch(r"[A-Z0-9]{1,20}", name):
-            sys.exit(f"{name}: use 1 to 20 capital letters or digits")
+        if not re.fullmatch(r"[a-z0-9]{1,20}", name):
+            sys.exit(f"{name}: use 1 to 20 lowercase letters or digits")
         if name in links:
             sys.exit(f"{name}: listed twice")
         links[name] = page
@@ -50,9 +50,9 @@ def main():
     for name, page in links.items():
         if not (SITE / page / "index.html").is_file():
             sys.exit(f"{name}: {page} is not in the built site")
-        if (SITE / name.lower()).is_dir():
-            sys.exit(f"{name}: the site already has a page at /{name.lower()}")
-        for n in (name, name.lower()):
+        if (SITE / name).is_dir():
+            sys.exit(f"{name}: the site already has a page at /{name}")
+        for n in (name, name.upper()):
             (SITE / f"{n}.html").write_text(PAGE.format(page=page))
     print(f"{len(links)} short links")
 

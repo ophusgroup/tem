@@ -3,7 +3,7 @@ title: Sample chapter
 ---
 
 :::{anywidget} ../widgets/qr-code/widget.js
-{"name": "WAVE"}
+{"name": "wave"}
 :::
 
 ```{admonition} Placeholder

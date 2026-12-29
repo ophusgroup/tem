@@ -5,8 +5,8 @@
 """Draw the diffraction pattern QR codes for the names in short-links.txt.
 
     uv run scripts/make_qr.py                      every name
-    uv run scripts/make_qr.py WAVE                 only the names given
-    uv run scripts/make_qr.py WAVE --png ~/Desktop also save PNG files for slides
+    uv run scripts/make_qr.py wave                 only the names given
+    uv run scripts/make_qr.py wave --png ~/Desktop also save PNG files for slides
 
 Writes widgets/qr-code/codes/<name>-black.svg and <name>-white.svg, which the
 QR button on a page shows. Stops with an error if a code does not scan.
@@ -29,7 +29,7 @@ from make_short_links import read_links  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CODES = ROOT / "widgets" / "qr-code" / "codes"
-SITE = "HTTPS://TEMBOOK.ORG/"  # capitals: QR codes store them in less space
+SITE = "https://tembook.org/"
 
 # Lengths are in squares of the QR grid.
 VERSION = 6  # 41 x 41 squares
@@ -132,7 +132,7 @@ def main():
     args = parser.parse_args()
 
     links = read_links()
-    names = [name.upper() for name in args.names] or list(links)
+    names = [name.lower() for name in args.names] or list(links)
     for name in names:
         if name not in links:
             sys.exit(f"{name}: add it to short-links.txt first")
@@ -146,7 +146,7 @@ def main():
             failed = failed_scans(svg, SITE + name)
             if failed:
                 sys.exit(f"{name}, {version}: does not scan at {', '.join(failed)}")
-            file = f"{name.lower()}-{version}"
+            file = f"{name}-{version}"
             (CODES / f"{file}.svg").write_text(svg)
             if args.png:
                 (args.png.expanduser() / f"{file}.png").write_bytes(png(svg, PNG_SIZE))
