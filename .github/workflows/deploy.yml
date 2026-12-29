@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: 24
       - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/configure-pages@v6
+        id: pages
       - name: Install MyST
         run: uv sync --locked
       - name: Check references
@@ -34,8 +36,8 @@ jobs:
       - name: Build site
         run: uv run myst build --html --strict
         env:
-          # Set to "" when the site moves to its own domain.
-          BASE_URL: /${{ github.event.repository.name }}
+          # From the Pages settings: /tem on github.io, empty on a custom domain
+          BASE_URL: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _build/html
