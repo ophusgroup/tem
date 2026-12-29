@@ -2,9 +2,13 @@
 version: 1
 project:
   id: tem-textbook
-  title: Transmission Electron Microscopy
+  title: Interactive Transmission Electron Microscopy
+  short_title: ITEM
   description: Online textbook for transmission electron microscopy (TEM) and scanning TEM (STEM).
   github: https://github.com/ophusgroup/tem
+  license:
+    content: CC-BY-4.0
+    code: MIT
   authors:
     - name: Colin Ophus
   bibliography:
@@ -12,6 +16,12 @@ project:
   abbreviations:
     STEM: scanning transmission electron microscopy
     TEM: transmission electron microscopy
+  # Without this, --strict only warns about a missing citation or reference
+  error_rules:
+    - rule: reference-target-resolves
+      severity: error
+    - rule: citation-is-unique
+      severity: error
   exclude:
     - README.md
   # Copied to the site as is, so each widget has its own page at /widgets/<name>/
@@ -27,12 +37,12 @@ site:
   # book-theme v1.4.1, pinned: v2 (Nov 2026) changed the bundle layout that
   # scripts/patch_theme.py edits. Update both together.
   template: https://github.com/myst-templates/book-theme/archive/23f2df5493e23dfb1d9433c8aa64c87beb4232a3.zip
-  title: TEM
+  title: ITEM
   parts:
     primary_sidebar_footer: parts/sidebar-footer.md
   options:
     style: ./style.css
-    logo_text: TEM
+    logo_text: ITEM
     folders: true
     outline_maxdepth: 2
     hide_footer_links: true

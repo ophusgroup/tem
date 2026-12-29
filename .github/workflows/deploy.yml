@@ -25,6 +25,8 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - name: Install MyST
         run: uv sync --locked
+      - name: Check references
+        run: uv run python scripts/check_references.py
       - name: Fetch the site template
         run: uv run myst build
       - name: Patch theme (flat search)
