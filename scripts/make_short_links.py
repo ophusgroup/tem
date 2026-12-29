@@ -37,8 +37,8 @@ def read_links():
         if len(line) != 2:
             sys.exit(f"short-links.txt: expected a name and a page: {' '.join(line)}")
         name, page = line
-        if not re.fullmatch(r"[a-z0-9]{1,20}", name):
-            sys.exit(f"{name}: use 1 to 20 lowercase letters or digits")
+        if not re.fullmatch(r"[a-z0-9-]{1,38}", name):
+            sys.exit(f"{name}: use 1 to 38 lowercase letters, digits, or hyphens")
         if name in links:
             sys.exit(f"{name}: listed twice")
         links[name] = page

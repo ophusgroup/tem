@@ -50,7 +50,7 @@ function download(url, name) {
 
 function render({ model, el }) {
   const name = String(model.get("name") || "").toLowerCase();
-  if (!/^[a-z0-9]{1,20}$/.test(name)) {
+  if (!/^[a-z0-9-]{1,38}$/.test(name)) {
     el.textContent = 'QR code: give a name from short-links.txt, such as {"name": "wave"}';
     return;
   }

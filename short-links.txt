@@ -1,5 +1,5 @@
 # Short addresses for QR codes: tembook.org/wave forwards to the page listed.
-# Up to 20 lowercase letters or digits. Short names are easier to type.
+# Use the page's own name. Up to 38 lowercase letters, digits, or hyphens.
 # After adding a line, draw its code: uv run scripts/make_qr.py
 # Never remove or reuse a name once its code is printed; change its page instead.
 wave  widgets/electron-wavelength/
