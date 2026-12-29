@@ -27,6 +27,24 @@ uv run myst build --html --strict
 - `widgets/<name>/widget.js` is an anywidget module that a chapter embeds. `widgets/<name>/index.html` is its own page, at `/widgets/<name>/`.
 - File names are the URLs. No numbers in them, and no renaming once a link is in use.
 
+## QR codes
+
+Every page with a QR code has a short address such as `tembook.org/WAVE`, listed in `short-links.txt`. To add one, add a line with a name and the page to that file, then draw the code:
+
+```bash
+uv run scripts/make_qr.py
+```
+
+Add `--png FOLDER` to also save PNG files for slides. The script checks that each code scans. Then put the button directly under the page title:
+
+```markdown
+:::{anywidget} ../../widgets/qr-code/widget.js
+{"name": "WAVE"}
+:::
+```
+
+Clicking the button opens large black and white versions to copy or download. A new address works after the next deployment. Never remove or reuse a name once its code is printed.
+
 ## References
 
 Every work a page cites needs an entry in `references.bib`, and every entry needs a DOI, or an ISBN for a book without one. The deployment runs this check and stops if it fails:

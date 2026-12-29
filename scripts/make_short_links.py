@@ -27,27 +27,34 @@ PAGE = """<!DOCTYPE html>
 """
 
 
-def main():
-    seen, lines = set(), (ROOT / "short-links.txt").read_text().splitlines()
-    for line in lines:
+def read_links():
+    """{name: page} from short-links.txt."""
+    links = {}
+    for line in (ROOT / "short-links.txt").read_text().splitlines():
         line = line.split("#")[0].split()
         if not line:
             continue
         if len(line) != 2:
             sys.exit(f"short-links.txt: expected a name and a page: {' '.join(line)}")
         name, page = line
-        if not re.fullmatch(r"[A-Z0-9]{1,5}", name):
-            sys.exit(f"{name}: use 1 to 5 capital letters or digits")
-        if name in seen:
+        if not re.fullmatch(r"[A-Z0-9]{1,20}", name):
+            sys.exit(f"{name}: use 1 to 20 capital letters or digits")
+        if name in links:
             sys.exit(f"{name}: listed twice")
+        links[name] = page
+    return links
+
+
+def main():
+    links = read_links()
+    for name, page in links.items():
         if not (SITE / page / "index.html").is_file():
             sys.exit(f"{name}: {page} is not in the built site")
         if (SITE / name.lower()).is_dir():
             sys.exit(f"{name}: the site already has a page at /{name.lower()}")
-        seen.add(name)
         for n in (name, name.lower()):
             (SITE / f"{n}.html").write_text(PAGE.format(page=page))
-    print(f"{len(seen)} short links")
+    print(f"{len(links)} short links")
 
 
 if __name__ == "__main__":
