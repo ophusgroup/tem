@@ -406,6 +406,223 @@ _RUNTIME = """
     });
   }
 
+  /* ---------- reliable scrollspy for right-hand CONTENTS outline -------
+     book-theme's built-in outline only checks headings inside an
+     IntersectionObserver callback (top 33% of viewport), so scrolling through
+     long sections or sitting at the top of a page often leaves zero items
+     highlighted or highlights the wrong section. Track scroll position
+     directly and always keep exactly one section active. */
+  var spyRaf=0,spyLockId='',spyLockUntil=0;
+  function outlineId(a){
+    if(!a)return '';
+    var raw=(a.getAttribute('href')||'').slice(1);
+    try{return decodeURIComponent(raw);}catch(e){return raw;}
+  }
+  function updateOutlineSpy(){
+    spyRaf=0;
+    var nav=document.querySelector('.myst-outline');
+    if(!nav)return;
+    nav.dataset.temSpy='1';
+    var items=Array.prototype.slice.call(nav.querySelectorAll('.myst-outline-item'));
+    if(!items.length)return;
+    var entries=[];
+    items.forEach(function(li){
+      var a=li.querySelector('a[href^="#"]');
+      var id=outlineId(a);
+      if(!id)return;
+      var target=document.getElementById(id);
+      if(target)entries.push({li:li,id:id,target:target});
+    });
+    if(!entries.length)return;
+
+    var activeId='';
+    if(spyLockId&&Date.now()<spyLockUntil){
+      activeId=spyLockId;
+    }else{
+      var header=document.querySelector('.myst-top-nav-bar');
+      var cutoff=(header?header.getBoundingClientRect().bottom:60)+48;
+      var atBottom=(window.scrollY+window.innerHeight)>=
+                   (document.documentElement.scrollHeight-4);
+      if(atBottom){
+        activeId=entries[entries.length-1].id;
+      }else{
+        activeId=entries[0].id;
+        for(var i=0;i<entries.length;i++){
+          if(entries[i].target.getBoundingClientRect().top<=cutoff){
+            activeId=entries[i].id;
+          }else{
+            break;
+          }
+        }
+      }
+    }
+    items.forEach(function(li){
+      var id=outlineId(li.querySelector('a[href^="#"]'));
+      var isAct=id===activeId;
+      if(li.classList.contains('tem-outline-active')!==isAct){
+        li.classList.toggle('tem-outline-active',isAct);
+      }
+    });
+  }
+  function scheduleOutlineSpy(){
+    if(!spyRaf)spyRaf=requestAnimationFrame(updateOutlineSpy);
+  }
+  function bindOutlineClicks(){
+    var nav=document.querySelector('.myst-outline');
+    if(!nav||nav.dataset.temSpyBound)return;
+    nav.dataset.temSpyBound='1';
+    nav.addEventListener('click',function(ev){
+      var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="#"]'):null;
+      if(!a)return;
+      spyLockId=outlineId(a);
+      spyLockUntil=Date.now()+650;
+      scheduleOutlineSpy();
+    });
+  }
+  window.addEventListener('scroll',scheduleOutlineSpy,{passive:true});
+  window.addEventListener('resize',scheduleOutlineSpy,{passive:true});
+  window.addEventListener('hashchange',scheduleOutlineSpy);
+
+  /* ---------- uniform KaTeX math factor spacing ------------------------
+     Splits merged italic variable runs (iλ, πσ, πi, iσV, Et, πm) outside
+     subscripts and inserts a single uniform gap (.tem-mg / .tem-mg-frac)
+     between all multiplied factors (variables, numbers, fractions, closing
+     parens, square roots), with zero gap inside subscripts, after partial
+     signs (∂z, ∂ψ, ∂²Ψ), or around division slashes (/). */
+  function isMathSubscript(el){
+    var ms=el.closest('.msupsub');
+    if(!ms)return false;
+    var vt2=ms.querySelector('.vlist-t2');
+    if(!vt2||!vt2.contains(el))return false;
+    var vl=el.closest('.vlist');
+    if(!vl)return false;
+    var cur=el;
+    while(cur&&cur.parentElement!==vl)cur=cur.parentElement;
+    if(!cur||!cur.style||!cur.style.top)return false;
+    return parseFloat(cur.style.top)>-2.85;
+  }
+  function isMathFrac(el){
+    if(!el.classList.contains('mord'))return false;
+    for(var i=0;i<el.children.length;i++){
+      if(el.children[i].classList.contains('mfrac'))return true;
+    }
+    return false;
+  }
+  function spaceMathContainer(parent){
+    if(!parent||isMathSubscript(parent))return;
+    var cl=parent.classList;
+    if(cl.contains('vlist')||cl.contains('vlist-t')||cl.contains('vlist-r')||
+       cl.contains('mfrac')||cl.contains('mtable')||cl.contains('msupsub')||
+       cl.contains('sqrt')||cl.contains('katex-html')||cl.contains('accent-body'))return;
+    var prev=null;
+    for(var i=0;i<parent.children.length;i++){
+      var c=parent.children[i];
+      var cc=c.classList;
+      if(cc.contains('strut')||cc.contains('pstrut')||cc.contains('nulldelimiter')||
+         cc.contains('frac-line')||cc.contains('vlist-s')||cc.contains('msupsub'))continue;
+      if(cc.contains('mopen')){
+        if(prev==='CLOSE'||prev==='FRAC')c.classList.add('tem-mg');
+        prev=null;
+        continue;
+      }
+      if(cc.contains('mspace')||cc.contains('mbin')||cc.contains('mrel')||
+         cc.contains('mpunct')||cc.contains('mop')||
+         cc.contains('mord')&&cc.contains('text')){
+        prev=null;
+        continue;
+      }
+      if(cc.contains('mclose')){
+        prev='CLOSE';
+        continue;
+      }
+      if(cc.contains('minner')){
+        if(prev==='FRAC'||prev==='CLOSE'||prev==='MINNER'||prev==='VAR'||prev==='SQRT'){
+          c.classList.add('tem-mg');
+        }
+        prev='MINNER';
+        continue;
+      }
+      if(cc.contains('mord')&&!cc.contains('vlist-t')&&!cc.contains('sizing')){
+        var frac=isMathFrac(c);
+        var txt=frac?'':(c.textContent||'').trim();
+        if(!frac&&(txt==='/'||txt==='\\u2212'||txt==='-'||txt==='+'||
+                   txt==='.'||txt===','||txt===';'||txt===':')){
+          prev=null;
+          continue;
+        }
+        // Merged slash + symbol (e.g. "/ℏ", "/Δ"): zero gap before '/'
+        if(!frac&&txt.charAt(0)==='/'){
+          var afterSlash=txt.charAt(1);
+          prev=(afterSlash==='\\u2202'||afterSlash==='\\u0394')?'PREFIX':'VAR';
+          continue;
+        }
+        // Prefix operators (∂, ∂², Δ): zero gap after them (∂z, ∂ψ, ΔE)
+        var prefix=!frac&&(txt.charAt(0)==='\\u2202'||txt.charAt(0)==='\\u0394');
+        if(frac){
+          if(prev==='FRAC'){
+            c.classList.add('tem-mg-frac');
+          }else if(prev==='VAR'||prev==='CLOSE'||prev==='MINNER'||prev==='SQRT'){
+            c.classList.add('tem-mg');
+          }
+          prev='FRAC';
+        }else{
+          var kind=cc.contains('sqrt')?'SQRT':(prefix?'PREFIX':'VAR');
+          if(prev==='FRAC'||prev==='CLOSE'||prev==='MINNER'||prev==='SQRT'||prev==='VAR'){
+            c.classList.add('tem-mg');
+          }
+          prev=kind;
+        }
+        continue;
+      }
+      prev=null;
+    }
+  }
+  function spaceMath(){
+    document.querySelectorAll('.katex-html:not([data-tem-math-spaced])').forEach(function(kh){
+      kh.dataset.temMathSpaced='1';
+      // 1. Split merged variable/symbol runs (e.g. iλ, πσ, iσV, ℏ∇) outside subscripts
+      var runs=Array.prototype.slice.call(
+        kh.querySelectorAll('span.mord.mathnormal, span.mord:not(.text):not(.mathrm):not(.mathbf):not(.mathsf):not(.mathtt)')
+      );
+      runs.forEach(function(sp){
+        if(isMathSubscript(sp)||sp.children.length)return;
+        var raw=sp.textContent||'';
+        var chars=Array.from(raw);
+        if(chars.length<=1)return;
+        // For non-mathnormal .mord spans, only split math symbol pairs (like ℏ∇),
+        // never numbers (300, 0.25) or slash-prefixed runs (/ℏ, /Δ).
+        if(!sp.classList.contains('mathnormal')){
+          if(/^[0-9.,]+$/.test(raw)||raw.charAt(0)==='/')return;
+          if(!/[\\u210f\\u2207\\u0393-\\u03a9]/.test(raw))return;
+        }
+        var frag=document.createDocumentFragment();
+        var cls=sp.className;
+        var mr=sp.style.marginRight;
+        chars.forEach(function(ch,idx){
+          var s=document.createElement('span');
+          s.className=cls;
+          s.textContent=ch;
+          if(idx===chars.length-1&&mr)s.style.marginRight=mr;
+          frag.appendChild(s);
+        });
+        sp.parentNode.replaceChild(frag,sp);
+      });
+      // 2. Apply uniform factor spacing across all expression containers
+      kh.querySelectorAll('.base, .mord, .minner').forEach(spaceMathContainer);
+    });
+  }
+
+  /* ---------- instant light/dark flip (zero transition lag) ----------- */
+  document.addEventListener('click',function(ev){
+    if(ev.target&&ev.target.closest&&ev.target.closest('.myst-theme-button')){
+      var r=document.documentElement;
+      r.classList.add('tem-no-transitions');
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){r.classList.remove('tem-no-transitions');});
+      });
+    }
+  },true);
+
   /* ---------- autoplay teaching movies ----------
      The theme writes autoplay/loop but not muted, so browsers block
      playback; mute them (they have no audio track anyway) and play. */
@@ -419,6 +636,9 @@ _RUNTIME = """
   function tick(){
     buildSearch(document.querySelector('button.myst-search-bar'));
     buildReaderControls(document.querySelector('.msc-search'));
+    bindOutlineClicks();
+    scheduleOutlineSpy();
+    spaceMath();
     vidTick();
   }
   function start(){

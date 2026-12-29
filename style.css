@@ -36,6 +36,11 @@
   --tem-font-hyper: "Atkinson Hyperlegible Next", "IBM Plex Sans", system-ui, sans-serif;
   --tem-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
+  /* Top-bar unified control geometry */
+  --tem-ctl-h: 2.25rem;
+  --tem-ctl-radius: 0.5rem;
+  --tem-ctl-gap: 0.45rem;
+
   /* Active reader defaults (overridden by Aa menu via --tem-size-scale / --tem-leading-val) */
   --tem-font-body: var(--tem-font-hyper);
   --tem-font-ui: var(--tem-font-sans);
@@ -45,7 +50,10 @@
   --tem-body-size: calc(1.08rem * var(--tem-size-scale, 1));
   --tem-body-leading: var(--tem-leading-val, 1.65);
   --tem-body-tracking: 0em;
-  --tem-katex-scale: 1.06em;
+  --tem-katex-inline-scale: 1.15em;
+  --tem-katex-display-scale: 1.24;
+  --tem-math-gap: 0.14em;
+  --tem-math-frac-gap: 0.22em;
   --tem-code-inline-fg: #b91c52;
   --tem-code-inline-bg: rgba(15, 23, 42, 0.055);
 }
@@ -84,17 +92,14 @@ html.dark {
 html[data-tem-font="sans"]  {
   --tem-font-body: var(--tem-font-sans);
   --tem-font-heading: var(--tem-font-sans);
-  --tem-katex-scale: 1.06em;
 }
 html[data-tem-font="serif"] {
   --tem-font-body: var(--tem-font-serif);
   --tem-font-heading: var(--tem-font-serif);
-  --tem-katex-scale: 1.05em;
 }
 html[data-tem-font="hyper"] {
   --tem-font-body: var(--tem-font-hyper);
   --tem-font-heading: var(--tem-font-hyper);
-  --tem-katex-scale: 1.06em;
 }
 
 /* Legacy discrete attribute fallbacks (in case older cached HTML sets them) */
@@ -163,14 +168,6 @@ html.dark .myst-outline,
 html.dark .myst-bg-translucent-strong {
   background-color: rgba(22, 27, 36, 0.92) !important;
   border: 1px solid var(--tem-border);
-}
-.myst-outline-item-active {
-  background-color: var(--msc-accent-soft) !important;
-  border-left-color: var(--msc-accent) !important;
-}
-.myst-outline-item-active a {
-  color: var(--msc-accent) !important;
-  font-weight: 600;
 }
 
 /* ---------- Article prose & academic hierarchy ----------
@@ -369,14 +366,77 @@ html.dark .myst-home-link span {
   }
 }
 
-/* ---------- Top-nav links ---------- */
+/* ---------- Top-nav links & unified upper-right controls ----------
+   Search, Aa, Light/Dark toggle, and GitHub all share identical height,
+   radius, border, surface fill, spacing, and accent hover. */
 .myst-top-nav-item {
   font-family: var(--tem-font-ui);
   font-weight: 500;
 }
-/* the GitHub button, next to the light/dark switch */
+.myst-top-nav-bar button.myst-theme-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: var(--tem-ctl-h) !important;
+  height: var(--tem-ctl-h) !important;
+  margin: 0 0 0 var(--tem-ctl-gap) !important;
+  padding: 0 !important;
+  border-radius: var(--tem-ctl-radius) !important;
+  background: var(--tem-surface) !important;
+  border: 1px solid var(--tem-border-strong) !important;
+  color: var(--tem-text) !important;
+  box-sizing: border-box;
+}
+.myst-top-nav-bar button.myst-theme-button svg {
+  width: 1.15rem !important;
+  height: 1.15rem !important;
+  padding: 0 !important;
+}
+.myst-top-nav-bar button.myst-theme-button:hover {
+  border-color: var(--msc-accent) !important;
+  color: var(--msc-accent) !important;
+  background: var(--tem-surface) !important;
+}
 .myst-top-nav-bar > div:last-child > div:last-child > a {
-  margin-left: 0.65rem;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  height: var(--tem-ctl-h) !important;
+  padding: 0 0.8rem !important;
+  margin: 0 0 0 var(--tem-ctl-gap) !important;
+  border-radius: var(--tem-ctl-radius) !important;
+  background: var(--tem-surface) !important;
+  border: 1px solid var(--tem-border-strong) !important;
+  color: var(--tem-text) !important;
+  font-family: var(--tem-font-ui);
+  font-size: 0.875rem !important;
+  font-weight: 500;
+  line-height: 1 !important;
+  box-sizing: border-box;
+}
+.myst-top-nav-bar > div:last-child > div:last-child > a:hover {
+  border-color: var(--msc-accent) !important;
+  color: var(--msc-accent) !important;
+  background: var(--tem-surface) !important;
+}
+.myst-top-nav-menu-button {
+  width: var(--tem-ctl-h) !important;
+  height: var(--tem-ctl-h) !important;
+  border-radius: var(--tem-ctl-radius) !important;
+  background: var(--tem-surface) !important;
+  border: 1px solid var(--tem-border-strong) !important;
+  color: var(--tem-text) !important;
+}
+.myst-top-nav-menu-button:hover {
+  border-color: var(--msc-accent) !important;
+  color: var(--msc-accent) !important;
+}
+
+/* Disable all CSS transitions during a light/dark theme flip for 1-frame snap */
+html.tem-no-transitions *,
+html.tem-no-transitions *::before,
+html.tem-no-transitions *::after {
+  transition: none !important;
 }
 
 /* ---------- Article links ----------
@@ -391,7 +451,6 @@ article .hover-link,
   text-decoration-color: var(--msc-accent-underline) !important;
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1px;
-  transition: color 120ms ease, text-decoration-color 120ms ease;
 }
 article a:not(.myst-home-link):not(.myst-card):hover,
 article .link:hover,
@@ -411,7 +470,6 @@ article a.myst-card {
   background: var(--tem-surface);
   border-color: var(--tem-border) !important;
   font-family: var(--tem-font-ui);
-  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
 }
 article a.myst-card .myst-card-title {
   color: var(--msc-accent);
@@ -558,6 +616,61 @@ html.dark .myst-primary-sidebar-toc .dark\:text-blue-200 {
   display: none;
 }
 
+/* Right-hand "CONTENTS" outline: match the left sidebar's 0.86rem UI type and
+   compact vertical rhythm on every page, isolated from article.article li
+   reader font/size overrides. Active highlight is driven reliably by
+   .tem-outline-active from patch_theme.py (neutralizing book-theme's flaky
+   IntersectionObserver-only .myst-outline-item-active). */
+article.article .myst-outline li,
+.myst-outline .myst-outline-list,
+.myst-outline .myst-outline-item,
+.myst-outline a {
+  font-family: var(--tem-font-ui);
+  font-size: 0.86rem;
+  font-size-adjust: none;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.myst-outline .myst-outline-list {
+  margin: 0;
+  padding: 0;
+}
+.myst-outline .myst-outline-item {
+  margin-top: 0.1rem;
+  margin-bottom: 0.1rem;
+  background-color: transparent !important;
+  border-left-color: var(--tem-border-strong) !important;
+  border-radius: 0 0.35rem 0.35rem 0;
+}
+.myst-outline .myst-outline-item:hover {
+  border-left-color: var(--msc-accent) !important;
+}
+.myst-outline a,
+article.article .myst-outline .myst-outline-item a {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  padding-right: 0.25rem;
+  color: var(--tem-text-secondary) !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+}
+.myst-outline a:hover,
+article.article .myst-outline .myst-outline-item a:hover {
+  color: var(--tem-text) !important;
+  text-shadow: none !important;
+}
+/* Active section — high-contrast accent bar, soft fill, and bold accent text */
+.myst-outline .myst-outline-item.tem-outline-active,
+.myst-outline:not([data-tem-spy]) .myst-outline-item.myst-outline-item-active {
+  background-color: var(--msc-accent-soft) !important;
+  border-left-color: var(--msc-accent) !important;
+}
+article.article .myst-outline .myst-outline-item.tem-outline-active a,
+article.article .myst-outline:not([data-tem-spy]) .myst-outline-item.myst-outline-item-active a {
+  color: var(--msc-accent) !important;
+  font-weight: 600 !important;
+}
+
 /* ---------- Hide the article-style frontmatter strip ---------- */
 .myst-fm-block-header,
 .myst-fm-block-date-doi,
@@ -604,7 +717,7 @@ header.myst-fm-authors-affiliations {
   font-family: var(--tem-font-ui);
 }
 .msc-search input {
-  height: 2.35rem;
+  height: var(--tem-ctl-h);
   width: 100%;
   padding: 0 0.75rem;
   font-family: var(--tem-font-ui);
@@ -612,10 +725,10 @@ header.myst-fm-authors-affiliations {
   color: var(--tem-text);
   background: var(--tem-surface);
   border: 1px solid var(--tem-border-strong);
-  border-radius: 0.5rem;
+  border-radius: var(--tem-ctl-radius);
   outline: none;
   appearance: none;
-  transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  box-sizing: border-box;
 }
 .msc-search input::placeholder {
   color: var(--tem-muted);
@@ -689,26 +802,26 @@ a.msc-search-hit.active {
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
-  margin-left: 0.45rem;
+  margin-left: var(--tem-ctl-gap);
   font-family: var(--tem-font-ui);
 }
 .tem-reader-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 2.35rem;
-  min-width: 2.5rem;
+  height: var(--tem-ctl-h);
+  min-width: var(--tem-ctl-h);
   padding: 0 0.6rem;
   font-family: var(--tem-font-serif);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--tem-text);
   background: var(--tem-surface);
   border: 1px solid var(--tem-border-strong);
-  border-radius: 0.5rem;
+  border-radius: var(--tem-ctl-radius);
   cursor: pointer;
-  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+  box-sizing: border-box;
 }
 .tem-reader-btn:hover,
 .tem-reader-btn[aria-expanded="true"] {
@@ -820,7 +933,6 @@ html.dark .tem-rp-seg {
   padding: 0.38rem 0.35rem;
   border-radius: 0.36rem;
   cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
 }
 .tem-rp-opt:hover {
   color: var(--tem-text);
@@ -1014,20 +1126,60 @@ div.article.footer.myst-primary-sidebar-footer {
   opacity: 1;
 }
 
-/* ---------- KaTeX & math polish ---------- */
-/* Anchor KaTeX's hidden MathML copy to its formula so it never widens a phone. */
+/* ---------- KaTeX & math polish ----------
+   1. Restore KaTeX's natural optical ratio for inline math (~1.15em matches
+      the x-height of Atkinson Hyperlegible / IBM Plex Sans / Source Serif 4;
+      smaller ratios make Computer Modern look spindly).
+   2. Tie display equations to --tem-body-size * 1.24 so they are generously
+      sized and scale automatically with the Aa text-size control (50%-200%).
+   3. Add subtle automatic breathing room between adjacent multiplied math
+      variables (e.g. 2meV, i\hbar, \hat{H}\psi) without affecting multi-digit
+      numbers, \text{...}, subscripts like xy, fractions, or existing `\,`. */
 .katex {
   position: relative;
-  font-size: var(--tem-katex-scale);
+  font-size: var(--tem-katex-inline-scale);
   font-size-adjust: none;
 }
 .katex * {
   font-size-adjust: none;
 }
-article .katex-display {
+html.dark .katex {
+  color: #eef2f8;
+}
+
+/* Display equations: larger, airy, and scaled with Aa text size */
+article.article .katex-display {
+  margin: 1.35rem 0;
+  padding: 0.4rem 0;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.35rem 0;
+}
+article.article .katex-display > .katex {
+  font-size: calc(var(--tem-body-size) * var(--tem-katex-display-scale));
+}
+/* Give equation numbers on the right clean UI sizing */
+article.article .katex-display .tag,
+article.article .math .eqno {
+  font-family: var(--tem-font-ui);
+  font-size: calc(var(--tem-body-size) * 0.92);
+  color: var(--tem-muted);
+}
+
+/* Uniform factor spacing applied by patch_theme.py's spaceMath() pass:
+   same clean gap between all multiplied factors (variables, fractions,
+   closing parens), and zero added gap inside subscripts, derivatives, or
+   around division slashes. */
+.katex .tem-mg {
+  margin-left: var(--tem-math-gap) !important;
+}
+.katex .tem-mg-frac {
+  margin-left: var(--tem-math-frac-gap) !important;
+}
+/* Airier operators & relations in display equations */
+article.article .katex-display .mbin,
+article.article .katex-display .mrel {
+  padding-left: 0.06em;
+  padding-right: 0.06em;
 }
 
 /* The hover link after a heading never shows on a phone, but it can run past
@@ -1053,8 +1205,8 @@ article .katex-display {
   min-width: 0;
 }
 @media (max-width: 639px) {
-  article .katex-display > .katex {
-    font-size: 1.02em;
+  article.article .katex-display > .katex {
+    font-size: calc(var(--tem-body-size) * 1.12);
   }
 }
 /* Keep KaTeX's hidden MathML copy inside boxes that scroll. */
