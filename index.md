@@ -17,10 +17,19 @@ Online textbook
 A textbook for transmission electron microscopy (TEM) and scanning TEM (STEM), with interactive figures.
 :::
 
-```{admonition} Status
-:class: note
-This book has just been started. The one page under Chapters is a placeholder that tests the site.
-```
+:::{image} assets/figures/work-in-progress-light.svg
+:alt: Sketch of a crane lowering the electron gun onto a transmission electron microscope surrounded by scaffolding, next to a sign that says work in progress
+:class: msc-wip msc-wip-light
+:width: 100%
+:::
+
+:::{image} assets/figures/work-in-progress-dark.svg
+:alt: Sketch of a crane lowering the electron gun onto a transmission electron microscope surrounded by scaffolding, next to a sign that says work in progress
+:class: msc-wip msc-wip-dark
+:width: 100%
+:::
+
+This textbook is in progress. The sidebar lists the planned chapters.
 
 ## License
 

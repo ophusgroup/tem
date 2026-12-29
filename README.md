@@ -23,9 +23,25 @@ uv run myst build --html --strict
 
 ## Layout
 
-- `chapters/<name>.md` becomes `/chapters/<name>/`.
+- `chapters/<section>/<name>.md` becomes `/chapters/<section>/<name>/`. Each section of the sidebar has its own folder.
 - `widgets/<name>/widget.js` is an anywidget module that a chapter embeds. `widgets/<name>/index.html` is its own page, at `/widgets/<name>/`.
 - File names are the URLs. No numbers in them, and no renaming once a link is in use.
+
+## Numbering
+
+Equations, figures, and tables are numbered by section, chapter, and order in the chapter: (2.1.3) is the third equation of the first chapter of the second section. After adding, moving, or removing a chapter in `myst.yml`, run:
+
+```bash
+uv run python scripts/number_chapters.py
+```
+
+Give an equation a label and refer to it by that label from any chapter, never by a typed number, so references stay correct when chapters move:
+
+```markdown
+$$ E = h \nu $$ (eq-photon-energy)
+
+See [](#eq-photon-energy).
+```
 
 ## QR codes
 
@@ -47,7 +63,9 @@ Clicking the button opens a large version to copy or download: black in dark mod
 
 ## References
 
-Every work a page cites needs an entry in `references.bib`, and every entry needs a DOI, or an ISBN for a book without one. The deployment runs this check and stops if it fails:
+Cite a work by its DOI, in the text: `[@doi:10.1119/1.16104]`. The build looks up each DOI at doi.org and stops if it cannot find one. If doi.org was only down, run the deployment again.
+
+A work without a DOI, such as an older book, needs an entry in `references.bib` with its ISBN. The deployment checks these entries and stops if one fails:
 
 ```bash
 uv run python scripts/check_references.py

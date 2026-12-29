@@ -29,6 +29,8 @@ jobs:
         run: uv sync --locked
       - name: Check references
         run: uv run python scripts/check_references.py
+      - name: Number the chapters
+        run: uv run python scripts/number_chapters.py
       - name: Fetch the site template
         run: uv run myst build
       - name: Patch theme (flat search)

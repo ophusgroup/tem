@@ -1,16 +1,15 @@
-"""Patch the downloaded book-theme template: replace the dialog-based
-search with a flat top-bar input.
+"""Patch the downloaded book-theme template:
+1. Inject Google Fonts (Source Serif 4, IBM Plex Sans, Atkinson Hyperlegible
+   Next, IBM Plex Mono) and a pre-paint localStorage preference loader in <head>.
+2. Replace the dialog-based search with a flat top-bar input.
+3. Add an "Aa" Reader Display menu (font family, size, line spacing, page width)
+   in the top bar, persisted per browser in localStorage.
+4. Keep teaching videos muted so autoplay works reliably.
 
-Ported from the matsci323 site. The stock theme's search opens a modal
-dialog, and there is no template option to change it, so we patch the
-compiled bundles in _build/templates. Run after the template has been
-downloaded (any `myst build` or `myst start` does that), and re-run
-whenever _build is cleared:
+Run after the template has been downloaded (any `myst build` or `myst start`
+does that), and re-run whenever _build is cleared:
 
     python3 scripts/patch_theme.py
-
-The sidebar keeps the theme's own behavior: every group is closed except
-the one holding the current page.
 
 The deploy workflow runs this between a warm-up build and the real build.
 """
@@ -41,18 +40,27 @@ def _theme_dir():
 
 THEME = _theme_dir()
 
-# Flat top-bar search runtime (replaces the theme's dialog search).
-# Injected into the server-rendered HTML. The search index path is
-# resolved relative to the current page so it also works when the site
-# is served under a path prefix (GitHub Pages project sites).
+# Font preconnect + pre-paint reader preference loader injected before </head>.
+# The font stylesheet itself is @imported at the top of style.css so it also
+# hot-reloads in `myst start`. Uses single quotes so JSON escaping stays minimal.
+_HEAD = (
+    "<link rel='preconnect' href='https://fonts.googleapis.com'>"
+    "<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>"
+    "<script>(function(){try{"
+    "var p=JSON.parse(localStorage.getItem('tem-reader-prefs')||'{}');"
+    "var r=document.documentElement,d=r.dataset;"
+    "if(p.font)d.temFont=p.font;"
+    "if(typeof p.size==='number')r.style.setProperty('--tem-size-scale',String(p.size/100));"
+    "if(typeof p.leading==='number')r.style.setProperty('--tem-leading-val',String(p.leading));"
+    "if(p.width)d.temWidth=p.width;"
+    "}catch(e){}})();</script>"
+)
+
+# Flat top-bar search + Aa reader controls runtime injected before </body>.
 _RUNTIME = """
 ;(function(){
   /* ---------- flat top-bar search (replaces the theme's dialog) -------- */
   var idx=null,loading=false,waiters=[],base='';
-  /* Record URLs in the index are written from the site root ('/modules/...')
-     with no path prefix, so on a GitHub Pages project site they have to be
-     prefixed or every hit lands on the 404 page. The prefix that serves the
-     index is the prefix the pages live under, so probe for it and keep it. */
   function basePrefixes(){
     var seg=window.location.pathname.split('/').filter(Boolean);
     return seg.length?['/'+seg[0],'']:[''];
@@ -79,9 +87,6 @@ _RUNTIME = """
     }
     attempt(0);
   }
-  /* Pages in different sections often share a title, so prefix every hit
-     with its ancestor pages, read off the URL path (folders: true nests each
-     page URL under its parent's). */
   function prepare(recs){
     var titles={};
     recs.forEach(function(r){
@@ -115,7 +120,7 @@ _RUNTIME = """
         score+=1;
       }
       if(rec.type!=='content')score+=2;
-      var key=rec.url.split('#')[0];   // one hit per page, its best section
+      var key=rec.url.split('#')[0];
       if(seen[key]!==undefined){
         if(out[seen[key]].score>=score)return;
         out[seen[key]]={score:score,url:rec.url,crumb:rec.crumb,
@@ -129,7 +134,7 @@ _RUNTIME = """
     out.sort(function(a,b){return b.score-a.score;});
     return out.slice(0,8);
   }
-  function build(bar){
+  function buildSearch(bar){
     if(!bar||bar.dataset.mscSearch)return;
     bar.dataset.mscSearch='1';
     var wrap=document.createElement('div');
@@ -173,10 +178,7 @@ _RUNTIME = """
       render();
     }
     input.addEventListener('focus',function(){load();});
-    input.addEventListener('input',function(){
-      load(run);   // re-runs once the index finishes loading
-      run();
-    });
+    input.addEventListener('input',function(){load(run);run();});
     input.addEventListener('keydown',function(ev){
       if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
         ev.preventDefault();
@@ -199,6 +201,211 @@ _RUNTIME = """
       }
     },true);
   }
+
+  /* ---------- "Aa" reader typography & layout controls ----------------- */
+  var PREFS_KEY='tem-reader-prefs';
+  var DEFAULTS={font:'hyper',size:100,leading:1.65,width:'standard'};
+  var SIZES=[50,60,70,80,90,100,115,130,150,175,200];
+  var LEADINGS=[0.90,1.00,1.15,1.30,1.45,1.65,1.90,2.20,2.50,2.80];
+  var LEGACY_SIZES={sm:85,md:100,lg:125,xl:150};
+  var LEGACY_LEADINGS={compact:1.25,normal:1.65,relaxed:2.20};
+
+  function snap(val,arr,fallback){
+    var n=typeof val==='number'?val:fallback;
+    if(typeof n!=='number'||isNaN(n))return fallback;
+    var best=arr[0],bestD=Math.abs(n-best);
+    for(var i=1;i<arr.length;i++){
+      var d=Math.abs(n-arr[i]);
+      if(d<bestD){best=arr[i];bestD=d;}
+    }
+    return best;
+  }
+  function readPrefs(){
+    try{
+      var raw=JSON.parse(localStorage.getItem(PREFS_KEY)||'{}');
+      var sz=typeof raw.size==='number'?raw.size:LEGACY_SIZES[raw.size];
+      var ld=typeof raw.leading==='number'?raw.leading:LEGACY_LEADINGS[raw.leading];
+      return {
+        font:(raw.font==='sans'||raw.font==='serif'||raw.font==='hyper')?raw.font:DEFAULTS.font,
+        size:snap(sz,SIZES,DEFAULTS.size),
+        leading:snap(ld,LEADINGS,DEFAULTS.leading),
+        width:(raw.width==='standard'||raw.width==='wide')?raw.width:DEFAULTS.width
+      };
+    }catch(e){return Object.assign({},DEFAULTS);}
+  }
+  function applyPrefs(p,persist){
+    var r=document.documentElement,d=r.dataset;
+    d.temFont=p.font;
+    delete d.temSize;
+    delete d.temLeading;
+    r.style.setProperty('--tem-size-scale',String(p.size/100));
+    r.style.setProperty('--tem-leading-val',String(p.leading));
+    d.temWidth=p.width;
+    if(persist){
+      try{localStorage.setItem(PREFS_KEY,JSON.stringify(p));}catch(e){}
+    }
+    window.dispatchEvent(new CustomEvent('tem:prefs-change',{detail:p}));
+  }
+  function isDefault(p){
+    return p.font===DEFAULTS.font&&p.size===DEFAULTS.size&&
+           p.leading===DEFAULTS.leading&&p.width===DEFAULTS.width;
+  }
+
+  function buildReaderControls(searchWrap){
+    if(!searchWrap||document.querySelector('.tem-reader-ctl'))return;
+    var ctl=document.createElement('div');
+    ctl.className='tem-reader-ctl';
+
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='tem-reader-btn';
+    btn.textContent='Aa';
+    btn.title='Reading display settings';
+    btn.setAttribute('aria-label','Reading display settings');
+    btn.setAttribute('aria-haspopup','true');
+    btn.setAttribute('aria-expanded','false');
+
+    var panel=document.createElement('div');
+    panel.className='tem-reader-panel';
+    panel.setAttribute('role','dialog');
+    panel.setAttribute('aria-label','Reading display settings');
+    panel.hidden=true;
+    panel.innerHTML=
+      "<div class='tem-rp-header'>"+
+        "<span class='tem-rp-title'>Reading display</span>"+
+        "<button type='button' class='tem-rp-reset'>Reset</button>"+
+      "</div>"+
+      "<div class='tem-rp-group'>"+
+        "<span class='tem-rp-label'>Typeface</span>"+
+        "<div class='tem-rp-seg' data-pref='font'>"+
+          "<button type='button' class='tem-rp-opt' data-val='sans'>Sans</button>"+
+          "<button type='button' class='tem-rp-opt' data-val='hyper'>Legible</button>"+
+          "<button type='button' class='tem-rp-opt' data-val='serif'>Serif</button>"+
+        "</div>"+
+      "</div>"+
+      "<div class='tem-rp-group'>"+
+        "<span class='tem-rp-label'>Text size</span>"+
+        "<div class='tem-rp-stepper'>"+
+          "<button type='button' class='tem-rp-opt' data-size-step='-1' aria-label='Decrease text size'>A\\u2212</button>"+
+          "<span class='tem-rp-step-val tem-rp-size-val'>100%</span>"+
+          "<button type='button' class='tem-rp-opt' data-size-step='1' aria-label='Increase text size'>A+</button>"+
+        "</div>"+
+      "</div>"+
+      "<div class='tem-rp-group'>"+
+        "<span class='tem-rp-label'>Line spacing</span>"+
+        "<div class='tem-rp-stepper'>"+
+          "<button type='button' class='tem-rp-opt' data-lead-step='-1' aria-label='Decrease line spacing'>\\u2212</button>"+
+          "<span class='tem-rp-step-val tem-rp-lead-val'>1.65\\u00d7</span>"+
+          "<button type='button' class='tem-rp-opt' data-lead-step='1' aria-label='Increase line spacing'>+</button>"+
+        "</div>"+
+      "</div>"+
+      "<div class='tem-rp-group tem-rp-width-group'>"+
+        "<span class='tem-rp-label'>Column width</span>"+
+        "<div class='tem-rp-seg' data-pref='width'>"+
+          "<button type='button' class='tem-rp-opt' data-val='standard'>Standard</button>"+
+          "<button type='button' class='tem-rp-opt' data-val='wide'>Wide</button>"+
+        "</div>"+
+      "</div>";
+
+    ctl.appendChild(btn);
+    ctl.appendChild(panel);
+    searchWrap.after(ctl);
+
+    var prefs=readPrefs();
+    applyPrefs(prefs,false);
+
+    var resetBtn=panel.querySelector('.tem-rp-reset');
+    var sizeVal=panel.querySelector('.tem-rp-size-val');
+    var sizeDec=panel.querySelector('[data-size-step="-1"]');
+    var sizeInc=panel.querySelector('[data-size-step="1"]');
+    var leadVal=panel.querySelector('.tem-rp-lead-val');
+    var leadDec=panel.querySelector('[data-lead-step="-1"]');
+    var leadInc=panel.querySelector('[data-lead-step="1"]');
+
+    function syncUI(){
+      panel.querySelectorAll('[data-pref]').forEach(function(group){
+        var k=group.dataset.pref;
+        group.querySelectorAll('.tem-rp-opt').forEach(function(opt){
+          opt.setAttribute('aria-pressed',opt.dataset.val===prefs[k]?'true':'false');
+        });
+      });
+      var si=SIZES.indexOf(prefs.size);
+      sizeVal.textContent=prefs.size+'%';
+      sizeDec.disabled=si<=0;
+      sizeInc.disabled=si>=SIZES.length-1;
+      var li=LEADINGS.indexOf(prefs.leading);
+      leadVal.textContent=prefs.leading.toFixed(2)+'\\u00d7';
+      leadDec.disabled=li<=0;
+      leadInc.disabled=li>=LEADINGS.length-1;
+      resetBtn.disabled=isDefault(prefs);
+    }
+    syncUI();
+
+    function setOpen(open){
+      panel.hidden=!open;
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    }
+    btn.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      setOpen(panel.hidden);
+    });
+    panel.addEventListener('click',function(ev){
+      var opt=ev.target.closest('button');
+      if(!opt)return;
+      if(opt.classList.contains('tem-rp-reset')){
+        prefs=Object.assign({},DEFAULTS);
+        applyPrefs(prefs,true);
+        syncUI();
+        return;
+      }
+      if(opt.dataset.sizeStep){
+        var ns=SIZES.indexOf(prefs.size)+parseInt(opt.dataset.sizeStep,10);
+        if(ns>=0&&ns<SIZES.length){
+          prefs.size=SIZES[ns];
+          applyPrefs(prefs,true);
+          syncUI();
+        }
+        return;
+      }
+      if(opt.dataset.leadStep){
+        var nl=LEADINGS.indexOf(prefs.leading)+parseInt(opt.dataset.leadStep,10);
+        if(nl>=0&&nl<LEADINGS.length){
+          prefs.leading=LEADINGS[nl];
+          applyPrefs(prefs,true);
+          syncUI();
+        }
+        return;
+      }
+      var group=opt.closest('[data-pref]');
+      if(group&&opt.dataset.val){
+        prefs[group.dataset.pref]=opt.dataset.val;
+        applyPrefs(prefs,true);
+        syncUI();
+      }
+    });
+    document.addEventListener('click',function(ev){
+      if(!panel.hidden&&!ctl.contains(ev.target))setOpen(false);
+      // In Wide desktop mode, clicking outside an open nav drawer closes it
+      if(document.documentElement.dataset.temWidth==='wide'){
+        var sb=document.querySelector('.myst-primary-sidebar:not(.hidden)');
+        var mb=document.querySelector('.myst-top-nav-menu-button');
+        if(sb&&mb&&!sb.contains(ev.target)&&!mb.contains(ev.target)){
+          mb.click();
+        }
+      }
+    });
+    document.addEventListener('keydown',function(ev){
+      if(ev.key==='Escape'){
+        if(!panel.hidden){setOpen(false);btn.focus();return;}
+        if(document.documentElement.dataset.temWidth==='wide'){
+          var sb=document.querySelector('.myst-primary-sidebar:not(.hidden)');
+          var mb=document.querySelector('.myst-top-nav-menu-button');
+          if(sb&&mb)mb.click();
+        }
+      }
+    });
+  }
+
   /* ---------- autoplay teaching movies ----------
      The theme writes autoplay/loop but not muted, so browsers block
      playback; mute them (they have no audio track anyway) and play. */
@@ -210,7 +417,8 @@ _RUNTIME = """
   }
 
   function tick(){
-    build(document.querySelector('button.myst-search-bar'));
+    buildSearch(document.querySelector('button.myst-search-bar'));
+    buildReaderControls(document.querySelector('.msc-search'));
     vidTick();
   }
   function start(){
@@ -226,8 +434,13 @@ _RUNTIME = """
 })();
 """
 
-# The marker embeds a hash of the runtime, so editing the code above is
-# enough to make the next patch run replace an older injected copy.
+# Markers embed a hash of each injected payload so re-running patch_theme.py
+# replaces any older injected copy idempotently.
+HEAD_MARK = (
+    "<!--msc-head-" + hashlib.sha1(_HEAD.encode()).hexdigest()[:8] + "-->"
+)
+HEAD_PAYLOAD = HEAD_MARK + _HEAD
+
 INLINER_MARK = (
     "/*msc-runtime-" + hashlib.sha1(_RUNTIME.encode()).hexdigest()[:8] + "*/"
 )
@@ -250,44 +463,52 @@ def main():
             with open(server_js, "w") as f:
                 f.write(fixed)
             print("patched server.js (cache headers)")
-    # inject the search runtime into the server-rendered HTML itself; the
-    # document is never long-cached, unlike the fingerprinted JS bundles
+
+    # Inject head (fonts + pre-paint prefs) and runtime (search + Aa controls)
+    # into the server-rendered HTML itself.
     server_bundle = os.path.join(THEME, "build", "index.js")
     with open(server_bundle) as f:
         bsrc = f.read()
-    tag = json.dumps("<script>" + INLINER + "</script></body>")
-    if INLINER_MARK in bsrc:
-        print("already patched: build/index.js (search runtime)")
-    elif "msc-runtime" in bsrc:  # older runtime: swap it out
-        new_bsrc, n = re.subn(
-            r'"<script>[^"]*msc-runtime[^"]*</script></body>"',
-            lambda m: tag,
-            bsrc,
-        )
-        with open(server_bundle, "w") as f:
-            f.write(new_bsrc)
-        total += n
-        print(f"updated build/index.js runtime ({n} site)")
+
+    head_tag = json.dumps(HEAD_PAYLOAD + "</head>")
+    body_tag = json.dumps("<script>" + INLINER + "</script></body>")
+    combined_chain = (
+        f'.replace("</head>",{head_tag}).replace("</body>",{body_tag})'
+    )
+
+    if HEAD_MARK in bsrc and INLINER_MARK in bsrc:
+        print("already patched: build/index.js (head + runtime)")
     else:
-        new_bsrc, n = re.subn(
-            r'new Response\("<!DOCTYPE html>"\+(\w+),',
-            lambda m: (
-                'new Response("<!DOCTYPE html>"+'
-                f'{m.group(1)}.replace("</body>",{tag}),'
-            ),
-            bsrc,
+        # Match either a previously patched chain (with or without head) or raw Response
+        pat_existing = re.compile(
+            r'(?:\.replace\("</head>","(?:[^"\\]|\\.)*msc-head(?:[^"\\]|\\.)*"\))?'
+            r'\.replace\("</body>","(?:[^"\\]|\\.)*msc-runtime(?:[^"\\]|\\.)*"\)'
         )
-        if n == 0:
-            sys.exit("SSR injection point not found; theme version changed?")
-        with open(server_bundle, "w") as f:
-            f.write(new_bsrc)
-        total += n
-        print(f"patched build/index.js (search runtime, {n} site)")
+        if "msc-runtime" in bsrc:
+            new_bsrc, n = pat_existing.subn(lambda m: combined_chain, bsrc)
+            if n == 0:
+                sys.exit("existing runtime injection could not be replaced")
+            with open(server_bundle, "w") as f:
+                f.write(new_bsrc)
+            total += n
+            print(f"updated build/index.js (head + runtime, {n} site)")
+        else:
+            new_bsrc, n = re.subn(
+                r'new Response\("<!DOCTYPE html>"\+(\w+),',
+                lambda m: (
+                    f'new Response("<!DOCTYPE html>"+{m.group(1)}{combined_chain},'
+                ),
+                bsrc,
+            )
+            if n == 0:
+                sys.exit("SSR injection point not found; theme version changed?")
+            with open(server_bundle, "w") as f:
+                f.write(new_bsrc)
+            total += n
+            print(f"patched build/index.js (head + runtime, {n} site)")
+
     # Rename the patched entry + manifest so browsers that cached the stock
-    # bundles (1-year immutable) fetch the patched versions. The new name is
-    # the stock name plus a suffix: the stock names carry the theme's content
-    # hash, so each theme release gets its own patched name too, and a
-    # browser never pairs a cached entry from an older theme with new chunks.
+    # bundles (1-year immutable) fetch the patched versions.
     pub = os.path.join(THEME, "public", "build")
     rename = []
     for stem in ("entry.client-", "manifest-"):

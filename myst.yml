@@ -14,6 +14,7 @@ project:
   bibliography:
     - references.bib
   abbreviations:
+    QM: quantum mechanics
     STEM: scanning transmission electron microscopy
     TEM: transmission electron microscopy
   # Without this, --strict only warns about a missing citation or reference
@@ -29,9 +30,172 @@ project:
     - widgets
   toc:
     - file: index.md
-    - title: Chapters
+    # Fundamentals
+    - title: Foundations
       children:
-        - file: chapters/sample.md
+        - file: chapters/foundations/imaging-with-electrons.md
+        - file: chapters/foundations/electrons-as-waves.md
+        - file: chapters/foundations/fourier-transforms.md
+        - file: chapters/foundations/crystals-and-reciprocal-space.md
+        - file: chapters/foundations/elastic-scattering.md
+        - file: chapters/foundations/inelastic-scattering.md
+        - file: chapters/foundations/multiple-scattering.md
+    - title: The microscope
+      children:
+        - file: chapters/microscope/tem-components.md
+        - file: chapters/microscope/electron-sources.md
+        - file: chapters/microscope/electron-lenses-and-ray-diagrams.md
+        - file: chapters/microscope/aberrations.md
+        - file: chapters/microscope/aberration-correctors.md
+        - file: chapters/microscope/coherence.md
+        - file: chapters/microscope/monochromators-and-energy-filters.md
+        - file: chapters/microscope/vacuum-stages-and-stability.md
+        - file: chapters/microscope/microscope-alignment.md
+    - title: Detectors
+      children:
+        - file: chapters/detectors/electron-detection.md
+        - file: chapters/detectors/detector-mtf-and-dqe.md
+        - file: chapters/detectors/scintillator-cameras.md
+        - file: chapters/detectors/direct-electron-detectors.md
+        - file: chapters/detectors/electron-counting.md
+        - file: chapters/detectors/stem-detectors.md
+        - file: chapters/detectors/pixelated-detectors.md
+        - file: chapters/detectors/spectrometers-and-x-ray-detectors.md
+        - file: chapters/detectors/data-rates-and-compression.md
+    - title: Samples and dose
+      children:
+        - file: chapters/samples-and-dose/tem-sample-prep.md
+        - file: chapters/samples-and-dose/powders-particles-and-2d-materials.md
+        - file: chapters/samples-and-dose/polishing-and-ion-milling.md
+        - file: chapters/samples-and-dose/focused-ion-beam.md
+        - file: chapters/samples-and-dose/contamination-and-cleaning.md
+        - file: chapters/samples-and-dose/beam-damage.md
+        - file: chapters/samples-and-dose/dose-calibration.md
+        - file: chapters/samples-and-dose/low-dose-methods.md
+    # Techniques
+    - title: Diffraction
+      children:
+        - file: chapters/diffraction/diffraction-patterns.md
+        - file: chapters/diffraction/selected-area-diffraction.md
+        - file: chapters/diffraction/kikuchi-patterns.md
+        - file: chapters/diffraction/convergent-beam-diffraction.md
+        - file: chapters/diffraction/precession-electron-diffraction.md
+        - file: chapters/diffraction/scanning-nanobeam-diffraction.md
+        - file: chapters/diffraction/orientation-and-phase-mapping.md
+        - file: chapters/diffraction/strain-mapping.md
+        - file: chapters/diffraction/amorphous-materials.md
+        - file: chapters/diffraction/3d-electron-diffraction.md
+    - title: TEM imaging
+      children:
+        - file: chapters/tem-imaging/tem-contrast.md
+        - file: chapters/tem-imaging/bright-field-and-dark-field.md
+        - file: chapters/tem-imaging/thickness-fringes-and-bend-contours.md
+        - file: chapters/tem-imaging/dislocations-and-defects.md
+        - file: chapters/tem-imaging/contrast-transfer-function.md
+        - file: chapters/tem-imaging/high-resolution-tem.md
+        - file: chapters/tem-imaging/aberration-corrected-tem.md
+        - file: chapters/tem-imaging/lattice-images.md
+    - title: STEM imaging
+      children:
+        - file: chapters/stem-imaging/stem-probes.md
+        - file: chapters/stem-imaging/scanning-and-sampling.md
+        - file: chapters/stem-imaging/reciprocity.md
+        - file: chapters/stem-imaging/bright-field-and-annular-bright-field.md
+        - file: chapters/stem-imaging/annular-dark-field.md
+        - file: chapters/stem-imaging/electron-channeling.md
+        - file: chapters/stem-imaging/virtual-detectors.md
+        - file: chapters/stem-imaging/quantitative-stem.md
+        - file: chapters/stem-imaging/depth-sectioning.md
+        - file: chapters/stem-imaging/secondary-electrons-and-ebic.md
+    - title: Phase retrieval
+      children:
+        - file: chapters/phase-retrieval/phase-problem.md
+        - file: chapters/phase-retrieval/differential-phase-contrast.md
+        - file: chapters/phase-retrieval/tilt-corrected-bright-field.md
+        - file: chapters/phase-retrieval/direct-ptychography.md
+        - file: chapters/phase-retrieval/iterative-ptychography.md
+        - file: chapters/phase-retrieval/multislice-ptychography.md
+        - file: chapters/phase-retrieval/focal-series-reconstruction.md
+        - file: chapters/phase-retrieval/electron-holography.md
+        - file: chapters/phase-retrieval/lorentz-imaging.md
+    - title: Spectroscopy
+      children:
+        - file: chapters/spectroscopy/xeds.md
+        - file: chapters/spectroscopy/energy-loss-spectra.md
+        - file: chapters/spectroscopy/vibrational-eels.md
+        - file: chapters/spectroscopy/low-loss-eels-and-plasmons.md
+        - file: chapters/spectroscopy/core-loss-eels.md
+        - file: chapters/spectroscopy/eels-fine-structure.md
+        - file: chapters/spectroscopy/cathodoluminescence.md
+        - file: chapters/spectroscopy/compositional-analysis.md
+        - file: chapters/spectroscopy/spectrum-imaging.md
+        - file: chapters/spectroscopy/energy-filtered-tem.md
+        - file: chapters/spectroscopy/atomic-resolution-mapping.md
+    - title: Tomography
+      children:
+        - file: chapters/tomography/fourier-slice-theorem.md
+        - file: chapters/tomography/tilt-series-acquisition.md
+        - file: chapters/tomography/tilt-series-alignment.md
+        - file: chapters/tomography/tomographic-reconstruction.md
+        - file: chapters/tomography/missing-wedge.md
+        - file: chapters/tomography/atomic-electron-tomography.md
+        - file: chapters/tomography/chemical-and-4dstem-tomography.md
+        - file: chapters/tomography/3d-segmentation.md
+    - title: Cryo-EM
+      children:
+        - file: chapters/cryo-em/vitrification.md
+        - file: chapters/cryo-em/cryo-em-imaging.md
+        - file: chapters/cryo-em/motion-correction-and-dose-weighting.md
+        - file: chapters/cryo-em/ctf-estimation.md
+        - file: chapters/cryo-em/particle-picking-and-2d-classification.md
+        - file: chapters/cryo-em/single-particle-reconstruction.md
+        - file: chapters/cryo-em/structural-heterogeneity.md
+        - file: chapters/cryo-em/cryo-em-resolution-and-validation.md
+        - file: chapters/cryo-em/atomic-model-building.md
+        - file: chapters/cryo-em/cryo-fib.md
+        - file: chapters/cryo-em/cryo-et.md
+        - file: chapters/cryo-em/subtomogram-averaging.md
+    - title: In situ and operando
+      children:
+        - file: chapters/in-situ/in-situ-experiment-design.md
+        - file: chapters/in-situ/in-situ-heating.md
+        - file: chapters/in-situ/in-situ-cooling.md
+        - file: chapters/in-situ/electrical-biasing.md
+        - file: chapters/in-situ/mechanical-testing.md
+        - file: chapters/in-situ/liquid-cells.md
+        - file: chapters/in-situ/environmental-tem.md
+        - file: chapters/in-situ/in-situ-beam-effects.md
+        - file: chapters/in-situ/fast-imaging.md
+        - file: chapters/in-situ/ultrafast-electron-microscopy.md
+    # Computation
+    - title: Simulation
+      children:
+        - file: chapters/simulation/image-simulation.md
+        - file: chapters/simulation/atoms-and-potentials.md
+        - file: chapters/simulation/multislice.md
+        - file: chapters/simulation/bloch-waves.md
+        - file: chapters/simulation/frozen-phonons.md
+        - file: chapters/simulation/simulating-hrtem-images.md
+        - file: chapters/simulation/simulating-stem-and-diffraction.md
+        - file: chapters/simulation/prism.md
+        - file: chapters/simulation/spectroscopy-simulation.md
+        - file: chapters/simulation/simulation-accuracy.md
+    - title: Data analysis
+      children:
+        - file: chapters/data-analysis/noise-and-statistics.md
+        - file: chapters/data-analysis/calibration.md
+        - file: chapters/data-analysis/drift-and-scan-distortion.md
+        - file: chapters/data-analysis/filtering-and-denoising.md
+        - file: chapters/data-analysis/atomic-column-fitting.md
+        - file: chapters/data-analysis/bragg-peak-fitting.md
+        - file: chapters/data-analysis/dimensionality-reduction.md
+        - file: chapters/data-analysis/inverse-problems-and-optimization.md
+        - file: chapters/data-analysis/machine-learning.md
+        - file: chapters/data-analysis/automated-microscopy.md
+        - file: chapters/data-analysis/file-formats-and-metadata.md
+    # Tests the site; still at /chapters/sample/ but not in the sidebar
+    - file: chapters/sample.md
+      hidden: true
     - file: references.md
 site:
   # book-theme v1.4.1, pinned: v2 (Nov 2026) changed the bundle layout that

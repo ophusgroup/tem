@@ -1,75 +1,459 @@
-/* ============================================================
-   TEM textbook: custom theming on top of MyST book-theme.
-   Loaded via `site.options.style` in myst.yml.
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap");
 
-   Accent: dark red rgb(204,0,0) (matching the quantEM docs),
-   lightened in dark mode for contrast on the dark background.
+/* ============================================================
+   ITEM — Interactive Transmission Electron Microscopy
+   Custom theming, typography, dark mode, and reader controls
+   on top of MyST book-theme (loaded via site.options.style).
    ============================================================ */
 
+/* ---------- Design tokens ---------- */
 :root {
+  /* Palette — clean academic light */
+  --tem-bg: #ffffff;
+  --tem-surface: #f6f7f9;
+  --tem-surface-2: #eceff4;
+  --tem-border: rgba(15, 23, 42, 0.11);
+  --tem-border-strong: rgba(15, 23, 42, 0.2);
+  --tem-text: #181c24;
+  --tem-text-secondary: #4b5563;
+  --tem-muted: #647082;
+  --tem-canvas-bg: #0b0d12;
+  --tem-canvas-border: rgba(15, 23, 42, 0.16);
+  --tem-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+
+  /* Accent — quantEM crimson in light mode (phosphor green in dark mode) */
   --msc-accent: rgb(204, 0, 0);
-  --msc-accent-soft: rgba(204, 0, 0, 0.12);
+  --msc-accent-hover: rgb(168, 0, 0);
+  --msc-accent-soft: rgba(204, 0, 0, 0.10);
+  --msc-accent-underline: rgba(204, 0, 0, 0.38);
+  --tem-accent: var(--msc-accent);
+  --tem-accent-soft: var(--msc-accent-soft);
+  --tem-accent-contrast: #ffffff;
+
+  /* Typography stacks */
+  --tem-font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --tem-font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --tem-font-hyper: "Atkinson Hyperlegible Next", "IBM Plex Sans", system-ui, sans-serif;
+  --tem-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Active reader defaults (overridden by Aa menu via --tem-size-scale / --tem-leading-val) */
+  --tem-font-body: var(--tem-font-hyper);
+  --tem-font-ui: var(--tem-font-sans);
+  --tem-font-heading: var(--tem-font-hyper);
+  --tem-size-scale: 1;
+  --tem-leading-val: 1.65;
+  --tem-body-size: calc(1.08rem * var(--tem-size-scale, 1));
+  --tem-body-leading: var(--tem-leading-val, 1.65);
+  --tem-body-tracking: 0em;
+  --tem-katex-scale: 1.06em;
+  --tem-code-inline-fg: #b91c52;
+  --tem-code-inline-bg: rgba(15, 23, 42, 0.055);
 }
+
 html.dark {
-  --msc-accent: rgb(255, 63, 63);
-  --msc-accent-soft: rgba(255, 63, 63, 0.18);
+  /* Palette — deep layered slate-charcoal (low halation, zero pure-black glare) */
+  --tem-bg: #0f1218;
+  --tem-surface: #161b24;
+  --tem-surface-2: #1f2633;
+  --tem-border: rgba(226, 232, 240, 0.11);
+  --tem-border-strong: rgba(226, 232, 240, 0.22);
+  --tem-text: #e4e8f0;
+  --tem-text-secondary: #b4bece;
+  --tem-muted: #8b96a9;
+  --tem-canvas-bg: #090b0f;
+  --tem-canvas-border: rgba(226, 232, 240, 0.14);
+  --tem-shadow: 0 16px 38px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  /* Accent — pure glowing TEM phosphor green (centered between mint & lime) */
+  --msc-accent: #26e86c;
+  --msc-accent-hover: #52f58d;
+  --msc-accent-soft: rgba(38, 232, 108, 0.14);
+  --msc-accent-underline: rgba(38, 232, 108, 0.45);
+  --tem-accent: var(--msc-accent);
+  --tem-accent-soft: var(--msc-accent-soft);
+  --tem-accent-contrast: #05140b;
+  --tem-accent-glow: 0 0 14px rgba(38, 232, 108, 0.42);
+
+  /* Offset bright-on-dark stroke irradiation slightly */
+  --tem-body-tracking: 0.005em;
+  --tem-code-inline-fg: #5ef296;
+  --tem-code-inline-bg: rgba(38, 232, 108, 0.10);
+}
+
+/* ---------- Reader preference states (controlled by Aa menu) ---------- */
+html[data-tem-font="sans"]  {
+  --tem-font-body: var(--tem-font-sans);
+  --tem-font-heading: var(--tem-font-sans);
+  --tem-katex-scale: 1.06em;
+}
+html[data-tem-font="serif"] {
+  --tem-font-body: var(--tem-font-serif);
+  --tem-font-heading: var(--tem-font-serif);
+  --tem-katex-scale: 1.05em;
+}
+html[data-tem-font="hyper"] {
+  --tem-font-body: var(--tem-font-hyper);
+  --tem-font-heading: var(--tem-font-hyper);
+  --tem-katex-scale: 1.06em;
+}
+
+/* Legacy discrete attribute fallbacks (in case older cached HTML sets them) */
+html[data-tem-size="sm"] { --tem-size-scale: 0.85; }
+html[data-tem-size="md"] { --tem-size-scale: 1; }
+html[data-tem-size="lg"] { --tem-size-scale: 1.25; }
+html[data-tem-size="xl"] { --tem-size-scale: 1.5; }
+html[data-tem-leading="compact"] { --tem-leading-val: 1.20; }
+html[data-tem-leading="normal"]  { --tem-leading-val: 1.65; }
+html[data-tem-leading="relaxed"] { --tem-leading-val: 2.35; }
+
+@media (max-width: 639px) {
+  :root { --tem-body-size: calc(1.02rem * var(--tem-size-scale, 1)); }
+}
+
+/* ---------- Base surfaces & smooth typography ---------- */
+html {
+  font-family: var(--tem-font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+body {
+  background-color: var(--tem-bg) !important;
+  color: var(--tem-text);
+}
+html.dark body {
+  background-color: var(--tem-bg) !important;
+  color: var(--tem-text);
+}
+
+/* Top bar & chrome match the refined light/dark surface palette.
+   NOTE: Never set an opaque background on .myst-primary-sidebar itself:
+   at xl (>=1280px) book-theme makes it a full-width fixed grid overlay
+   spanning the viewport, so a background color hides the center <article>. */
+.myst-bg-translucent,
+.myst-top-nav,
+.myst-top-nav-bar,
+header.myst-top-nav {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.myst-bg-translucent {
+  border-bottom: 1px solid var(--tem-border);
+}
+html.dark .myst-bg-translucent,
+html.dark .myst-top-nav,
+html.dark .myst-top-nav-bar,
+html.dark header.myst-top-nav {
+  background-color: rgba(15, 18, 24, 0.92) !important;
+  border-bottom-color: var(--tem-border);
+}
+/* Mobile drawer backdrop */
+@media (max-width: 1279px) {
+  html.dark .myst-primary-sidebar-toc {
+    background-color: var(--tem-bg);
+  }
+}
+/* Right-hand Document Outline ("CONTENTS") card */
+.myst-outline,
+.myst-bg-translucent-strong {
+  font-family: var(--tem-font-ui);
+}
+html.dark .myst-outline,
+html.dark .myst-bg-translucent-strong {
+  background-color: rgba(22, 27, 36, 0.92) !important;
+  border: 1px solid var(--tem-border);
+}
+.myst-outline-item-active {
+  background-color: var(--msc-accent-soft) !important;
+  border-left-color: var(--msc-accent) !important;
+}
+.myst-outline-item-active a {
+  color: var(--msc-accent) !important;
+  font-weight: 600;
+}
+
+/* ---------- Article prose & academic hierarchy ----------
+   CRITICAL: <article> ALSO carries .article-grid, whose CSS grid tracks use
+   `ch` units (minmax(8ch, 10ch)). Keep the grid container itself at a fixed
+   1rem UI font so switching to Legible (wider '0' glyph) or scaling text up
+   to 130% NEVER widens the grid tracks into the fixed left sidebar!
+   Apply reader font, size, and line-height to the content elements inside
+   article.article with higher specificity than book-theme's `.article` rule. */
+article.article {
+  padding-top: 2rem;
+  font-family: var(--tem-font-ui);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--tem-text);
+}
+
+article.article p,
+article.article li,
+article.article dd,
+article.article dt,
+article.article blockquote,
+article.article .msc-tagline,
+article.article .myst-admonition-body,
+article.article .myst-admonition-body p {
+  font-family: var(--tem-font-body);
+  font-size: var(--tem-body-size);
+  font-size-adjust: 0.516;        /* exact OpenType x-height match across Sans/Legible/Serif */
+  line-height: var(--tem-body-leading);
+  letter-spacing: var(--tem-body-tracking);
+}
+article.article .msc-tagline {
+  font-size: calc(var(--tem-body-size) * 1.08);
+  color: var(--tem-text-secondary);
+}
+article.article .myst-admonition-body,
+article.article .myst-admonition-body p {
+  font-size: calc(var(--tem-body-size) * 0.94);
+}
+article.article figure figcaption,
+article.article figure figcaption p {
+  font-family: var(--tem-font-body);
+  font-size: calc(var(--tem-body-size) * 0.88);
+  line-height: var(--tem-body-leading);
+  color: var(--tem-text-secondary);
+}
+
+/* Headings scale cleanly with the reader's chosen text size & typeface */
+article.article h1,
+article.article h2,
+article.article h3,
+article.article h4,
+article.article h5,
+article.article h6 {
+  font-family: var(--tem-font-heading);
+  font-size-adjust: 0.516;
+  color: var(--tem-text);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+article.article h1 {
+  font-weight: 700;
+  font-size: calc(var(--tem-body-size) * 2.05);
+  line-height: 1.18;
+  margin-bottom: 0.75rem;
+}
+article.article h2 {
+  font-weight: 600;
+  font-size: calc(var(--tem-body-size) * 1.45);
+  line-height: 1.28;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--tem-border);
+}
+article.article h3 {
+  font-weight: 600;
+  font-size: calc(var(--tem-body-size) * 1.2);
+  line-height: 1.32;
+}
+
+/* Wide / Focus reading mode on desktop (toggled via Aa menu):
+   Hide the pinned left TOC sidebar and right outline, show the hamburger
+   menu button in the top bar (just like mobile) so clicking it drops open
+   the chapter nav as a floating left drawer, and widen the article cleanly. */
+@media (min-width: 1024px) {
+  html[data-tem-width="wide"] .myst-outline-section,
+  html[data-tem-width="wide"] .myst-outline {
+    display: none !important;
+  }
+  /* Reveal the native hamburger toggle button in the top bar */
+  html[data-tem-width="wide"] .myst-top-nav-bar .xl\:hidden:has(.myst-top-nav-menu-button),
+  html[data-tem-width="wide"] .myst-top-nav-bar .lg\:hidden:has(.myst-top-nav-menu-button) {
+    display: flex !important;
+    align-items: center;
+    margin-right: 0.4rem;
+  }
+  /* Sidebar hidden when closed; floats as a clean overlay drawer when opened */
+  html[data-tem-width="wide"] .myst-primary-sidebar.hidden {
+    display: none !important;
+  }
+  html[data-tem-width="wide"] .myst-primary-sidebar:not(.hidden) {
+    display: block !important;
+    position: fixed !important;
+    top: 60px !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: min(21rem, 85vw) !important;
+    max-width: 21rem !important;
+    z-index: 45 !important;
+    background: var(--tem-bg) !important;
+    border-right: 1px solid var(--tem-border-strong) !important;
+    box-shadow: var(--tem-shadow) !important;
+    pointer-events: auto !important;
+    padding: 0.75rem 0.75rem 1.5rem 0.75rem !important;
+    overflow-y: auto !important;
+  }
+  html[data-tem-width="wide"] .myst-primary-sidebar:not(.hidden) .myst-primary-sidebar-pointer {
+    display: flex !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+  html[data-tem-width="wide"] .article-grid {
+    grid-template-columns:
+      [screen-start screen-inset-start] 1fr
+      [page-start page-inset-start body-outset-start body-start gutter-left-start body-inset-start middle-start]
+      minmax(0, min(68rem, 90vw))
+      [middle-end body-inset-end gutter-right-end body-end body-outset-end page-inset-end page-end]
+      1fr [screen-inset-end screen-end] !important;
+  }
+}
+
+/* Breakout containers for wide multi-panel figures & interactive widgets */
+.tem-wide,
+figure.tem-wide,
+div.tem-wide {
+  width: 100%;
+  margin-top: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+@media (min-width: 1180px) {
+  .tem-wide,
+  figure.tem-wide,
+  div.tem-wide {
+    grid-column: body-start / page-end;
+    max-width: min(68rem, calc(100vw - 20rem));
+  }
+  .tem-full,
+  figure.tem-full,
+  div.tem-full {
+    grid-column: page-start / page-end;
+    max-width: min(88rem, calc(100vw - 20rem));
+  }
 }
 
 /* ---------- Site title (upper-left) ---------- */
+.myst-home-link {
+  min-width: 0;
+}
 .myst-home-link,
 .myst-home-link span {
+  font-family: var(--tem-font-ui);
   color: var(--msc-accent) !important;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
+html.dark .myst-home-link span {
+  text-shadow: var(--tem-accent-glow);
+}
 .myst-home-link:hover span {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
 }
-
-/* The full title does not fit beside the search box on a narrow screen;
-   show the short one there. */
-@media (max-width: 1023px) {
+/* Full book title on desktop; compact "ITEM" on phones so search, Aa, and
+   theme toggle always fit with zero horizontal overflow. */
+@media (max-width: 767px) {
   .myst-home-link span {
-    font-size: 0;
+    font-size: 0 !important;
+    line-height: 1;
   }
   .myst-home-link span::after {
     content: "ITEM";
-    font-size: 1.125rem;
-    vertical-align: middle;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .myst-home-link span {
+    display: inline-block;
+    max-width: 18rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
   }
 }
 
 /* ---------- Top-nav links ---------- */
 .myst-top-nav-item {
+  font-family: var(--tem-font-ui);
   font-weight: 500;
 }
 /* the GitHub button, next to the light/dark switch */
 .myst-top-nav-bar > div:last-child > div:last-child > a {
-  margin-left: 0.75rem;
+  margin-left: 0.65rem;
 }
 
 /* ---------- Article links ----------
    Scoped to <article> so the home-link and navbar controls keep
-   their own colors. */
-article a:not(.myst-home-link),
+   their own colors. Subtle underline intensifies on hover. */
+article a:not(.myst-home-link):not(.myst-card),
 article .link,
 article .hover-link,
 .hover-document a,
 .hover-document .link {
   color: var(--msc-accent) !important;
+  text-decoration-color: var(--msc-accent-underline) !important;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+article a:not(.myst-home-link):not(.myst-card):hover,
+article .link:hover,
+article .hover-link:hover {
+  color: var(--msc-accent-hover) !important;
   text-decoration-color: var(--msc-accent) !important;
 }
+html.dark article a:not(.myst-home-link):not(.myst-card):hover,
+html.dark article .link:hover,
+html.dark article .hover-link:hover {
+  text-shadow: 0 0 12px rgba(38, 232, 108, 0.40);
+}
 
-/* Cards: accent title, neutral body text */
+/* Cards: refined surface, accent title, neutral body text */
 article a.myst-card {
   color: inherit !important;
+  background: var(--tem-surface);
+  border-color: var(--tem-border) !important;
+  font-family: var(--tem-font-ui);
+  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
 }
 article a.myst-card .myst-card-title {
   color: var(--msc-accent);
+  font-weight: 600;
 }
 article a.myst-card:hover {
   border-color: var(--msc-accent) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+html.dark article a.myst-card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Admonitions & blockquotes ---------- */
+article .myst-admonition,
+article aside.admonition,
+article .admonition {
+  font-family: var(--tem-font-ui);
+  font-size: 0.94em;
+  line-height: 1.58;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+html.dark article .myst-admonition,
+html.dark article aside.admonition,
+html.dark article .admonition {
+  background-color: var(--tem-surface) !important;
+  border-color: var(--tem-border);
+}
+html.dark article .myst-admonition-body {
+  background-color: var(--tem-surface) !important;
+  color: var(--tem-text);
+}
+html.dark article .myst-admonition-header {
+  background-color: var(--tem-surface-2) !important;
+}
+article blockquote {
+  border-left: 3px solid var(--msc-accent);
+  background: var(--tem-surface);
+  padding: 0.65rem 1rem;
+  border-radius: 0 0.375rem 0.375rem 0;
+  color: var(--tem-text-secondary);
 }
 
 /* ---------- Places book-theme still uses Tailwind blue ---------- */
@@ -99,39 +483,53 @@ button.myst-search-bar:hover {
   --tw-ring-color: var(--msc-accent) !important;
 }
 
-/* ---------- Code blocks ----------
+/* ---------- Code blocks & inline code ----------
    book-theme leaves `pre` at overflow-x: visible, so one long line pushes
    the whole page sideways on narrow screens. Scroll inside the block
    instead, and never let it widen the article. */
 article pre {
   max-width: 100%;
   overflow-x: auto;
+  font-family: var(--tem-font-mono);
+  font-size: 0.85em;
+  line-height: 1.55;
+  border-radius: 0.5rem;
+  border: 1px solid var(--tem-border);
 }
-
-/* ---------- Inline code spans ---------- */
+html.dark article pre {
+  background-color: var(--tem-surface) !important;
+}
+article code,
+pre code {
+  font-family: var(--tem-font-mono);
+}
 :not(pre) > code {
-  color: rgb(190, 24, 93);
-}
-html.dark :not(pre) > code {
-  color: rgb(244, 114, 182);
+  font-family: var(--tem-font-mono);
+  font-size: 0.84em;
+  color: var(--tem-code-inline-fg);
+  background: var(--tem-code-inline-bg);
+  padding: 0.1em 0.34em;
+  border-radius: 0.28rem;
 }
 
-/* ---------- Left sidebar ----------
-   Smaller type, tighter rhythm, bold top-level sections. */
+/* ---------- Left sidebar & right outline ----------
+   Smaller UI type, tighter rhythm, bold top-level sections. */
 .myst-primary-sidebar-toc {
-  font-size: 0.85rem;
+  font-family: var(--tem-font-ui);
+  font-size: 0.86rem;
 }
 .myst-primary-sidebar-toc .myst-toc-item {
   margin-top: 0.125rem;
   margin-bottom: 0.125rem;
+  border-radius: 0.375rem;
 }
 .myst-primary-sidebar-toc a.myst-toc-item {
-  padding-top: 0.3rem;
-  padding-bottom: 0.3rem;
+  padding-top: 0.32rem;
+  padding-bottom: 0.32rem;
 }
 .myst-primary-sidebar-toc .myst-toc-item > div {
-  padding-top: 0.3rem;
-  padding-bottom: 0.3rem;
+  padding-top: 0.32rem;
+  padding-bottom: 0.32rem;
 }
 .myst-primary-sidebar-toc button svg {
   height: 1.1rem;
@@ -159,6 +557,7 @@ html.dark .myst-primary-sidebar-toc .dark\:text-blue-200 {
 .myst-toc > a.myst-toc-item:first-child {
   display: none;
 }
+
 /* ---------- Hide the article-style frontmatter strip ---------- */
 .myst-fm-block-header,
 .myst-fm-block-date-doi,
@@ -179,56 +578,62 @@ header.myst-fm-authors-affiliations {
 }
 .msc-tagline {
   text-align: left;
-  font-size: 1.15rem;
-  opacity: 0.85;
+  color: var(--tem-text-secondary);
   max-width: 46rem;
-  margin: 1rem auto 1.5rem auto;
+  margin: 0.85rem 0 1.5rem 0;
+}
+.msc-instructors-label {
+  font-family: var(--tem-font-ui);
+  margin: 1.1rem 0 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--tem-muted);
 }
 
 /* ---------- Search ----------
    The theme's dialog-based search is replaced at runtime (see
-   scripts/patch_theme.py) with a flat input in the top bar. No overlay,
-   no scroll lock, so opening it never shifts the page. */
+   scripts/patch_theme.py) with a flat input in the top bar. */
 .msc-search {
   position: relative;
   display: flex;
   align-items: center;
   width: 12rem;
   min-width: 0;          /* allow the input to shrink inside the flex nav */
+  font-family: var(--tem-font-ui);
 }
 .msc-search input {
-  height: 2.5rem;
+  height: 2.35rem;
   width: 100%;
   padding: 0 0.75rem;
+  font-family: var(--tem-font-ui);
   font-size: 0.875rem;
-  color: inherit;
-  background: rgb(249, 250, 251);
-  border: 1px solid rgb(209, 213, 219);
+  color: var(--tem-text);
+  background: var(--tem-surface);
+  border: 1px solid var(--tem-border-strong);
   border-radius: 0.5rem;
   outline: none;
   appearance: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
 }
-html.dark .msc-search input {
-  background: rgb(55, 65, 81);
-  color: rgb(243, 244, 246);   /* the bar passes down black in dark mode */
-  border-color: rgb(75, 85, 99);
+.msc-search input::placeholder {
+  color: var(--tem-muted);
 }
 .msc-search input::-webkit-search-cancel-button {
   appearance: none;
 }
 .msc-search input:focus {
   border-color: var(--msc-accent);
-  box-shadow: 0 0 0 1px var(--msc-accent);
+  box-shadow: 0 0 0 2px var(--msc-accent-soft);
 }
 @media (min-width: 640px) {
-  .msc-search { width: 16rem; }   /* the stock search button's sm:w-64 */
+  .msc-search { width: 15rem; }
 }
-/* On a phone the logo block and a fixed-width search do not fit side by side,
-   so let the search shrink into whatever room is left. */
 @media (max-width: 639px) {
   .myst-top-nav-bar > div:last-child { min-width: 0; }
   .msc-search { width: auto; flex: 1 1 auto; }
-  .msc-search .msc-search-results {   /* beats the base rule below */
+  .msc-search .msc-search-results {
     position: fixed;
     top: 60px;
     left: 12px;
@@ -244,29 +649,27 @@ html.dark .msc-search input {
   width: min(26rem, 90vw);
   max-height: 70vh;
   overflow-y: auto;
-  padding: 0.25rem;
-  color: rgb(28, 25, 23);   /* the top bar's text color is black in both themes */
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  border-radius: 0.5rem;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+  padding: 0.3rem;
+  color: var(--tem-text);
+  background: var(--tem-bg);
+  border: 1px solid var(--tem-border-strong);
+  border-radius: 0.6rem;
+  box-shadow: var(--tem-shadow);
 }
 html.dark .msc-search-results {
-  color: rgb(231, 229, 228);
-  background: rgb(28, 25, 23);
-  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--tem-surface);
 }
 a.msc-search-hit {
   display: block;
-  padding: 0.4rem 0.55rem;
-  border-radius: 0.35rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.375rem;
   color: inherit !important;
   text-decoration: none;
 }
 a.msc-search-hit:hover,
 a.msc-search-hit.active {
   background: var(--msc-accent);
-  color: #fff !important;
+  color: var(--tem-accent-contrast) !important;
 }
 .msc-search-hit-title {
   font-size: 0.85rem;
@@ -280,31 +683,217 @@ a.msc-search-hit.active {
   white-space: nowrap;
 }
 
-/* ---------- Article heading spacing ----------
-   With hide_title_block, the first heading otherwise sits flush
-   against the top bar. */
-article {
-  padding-top: 1.75rem;
+/* ---------- Reader Display / Typography Controls ("Aa" button) ---------- */
+.tem-reader-ctl {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  margin-left: 0.45rem;
+  font-family: var(--tem-font-ui);
+}
+.tem-reader-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.35rem;
+  min-width: 2.5rem;
+  padding: 0 0.6rem;
+  font-family: var(--tem-font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--tem-text);
+  background: var(--tem-surface);
+  border: 1px solid var(--tem-border-strong);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+.tem-reader-btn:hover,
+.tem-reader-btn[aria-expanded="true"] {
+  border-color: var(--msc-accent);
+  color: var(--msc-accent);
+}
+.tem-reader-btn:focus-visible {
+  outline: 2px solid var(--msc-accent);
+  outline-offset: 2px;
 }
 
-/* Small caps label on the landing page */
-.msc-instructors-label {
-  margin: 1.25rem 0 0 0;
-  font-size: 0.85rem;
+.tem-reader-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1010;
+  width: 18.5rem;
+  padding: 0.9rem;
+  color: var(--tem-text);
+  background: var(--tem-bg);
+  border: 1px solid var(--tem-border-strong);
+  border-radius: 0.75rem;
+  box-shadow: var(--tem-shadow);
+  font-family: var(--tem-font-ui);
+}
+html.dark .tem-reader-panel {
+  background: var(--tem-surface);
+}
+.tem-reader-panel[hidden] {
+  display: none !important;
+}
+@media (max-width: 639px) {
+  .tem-reader-panel {
+    position: fixed;
+    top: 60px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}
+
+.tem-rp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--tem-border);
+}
+.tem-rp-title {
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  opacity: 0.6;
+  color: var(--tem-muted);
+}
+.tem-rp-reset {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--msc-accent);
+  background: none;
+  border: none;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+.tem-rp-reset:hover {
+  text-decoration: underline;
+}
+.tem-rp-reset:disabled {
+  opacity: 0.35;
+  cursor: default;
+  text-decoration: none;
+}
+
+.tem-rp-group {
+  margin-bottom: 0.75rem;
+}
+.tem-rp-group:last-child {
+  margin-bottom: 0;
+}
+.tem-rp-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--tem-text-secondary);
+  margin-bottom: 0.35rem;
+}
+.tem-rp-seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  background: var(--tem-surface);
+  border: 1px solid var(--tem-border);
+  border-radius: 0.5rem;
+}
+html.dark .tem-rp-seg {
+  background: var(--tem-bg);
+}
+.tem-rp-opt {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--tem-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.38rem 0.35rem;
+  border-radius: 0.36rem;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.tem-rp-opt:hover {
+  color: var(--tem-text);
+  background: var(--tem-surface-2);
+}
+.tem-rp-opt[aria-pressed="true"] {
+  background: var(--tem-bg);
+  color: var(--msc-accent);
+  font-weight: 600;
+  border-color: var(--tem-border-strong);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+html.dark .tem-rp-opt[aria-pressed="true"] {
+  background: var(--tem-surface-2);
+}
+.tem-rp-opt[data-val="serif"] { font-family: var(--tem-font-serif); }
+.tem-rp-opt[data-val="sans"]  { font-family: var(--tem-font-sans); }
+.tem-rp-opt[data-val="hyper"] { font-family: var(--tem-font-hyper); }
+
+.tem-rp-stepper {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem;
+  background: var(--tem-surface);
+  border: 1px solid var(--tem-border);
+  border-radius: 0.5rem;
+}
+html.dark .tem-rp-stepper {
+  background: var(--tem-bg);
+}
+.tem-rp-step-val {
+  font-family: var(--tem-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tem-text);
+  padding: 0 0.5rem;
+  min-width: 3.6rem;
+  text-align: center;
+}
+.tem-rp-opt:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.tem-rp-width-group {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .tem-rp-width-group {
+    display: block;
+  }
 }
 
 /* ---------- Tables ----------
+   Clean academic hairline rules + tabular numerals.
    Wide tables scroll inside their own box on a phone, so the page never does. */
+article table {
+  font-family: var(--tem-font-ui);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
 article table td,
 article table th {
   vertical-align: top;
+  border-color: var(--tem-border);
 }
 article table th {
   text-align: left;
+  font-weight: 600;
+  background: var(--tem-surface);
 }
 article table p {
   margin: 0.15rem 0;
@@ -321,21 +910,58 @@ article .overflow-auto > table {
   }
 }
 
-/* ---------- Figures ----------
-   Every figure is drawn on white; keep a light card behind it in dark mode. */
-article figure img {
-  border-radius: 0.375rem;
+/* ---------- Figures (microscopy-aware light & dark framing) ----------
+   Do NOT blanket-wrap every figure in a white box in dark mode, because
+   TEM micrographs and diffraction patterns need dark framing. Instead,
+   provide semantic classes:
+     .fig-micrograph  -> dark instrument frame in BOTH light & dark modes
+     .fig-diagram     -> auto-inverts monochrome line art cleanly in dark mode
+     .fig-light-card  -> explicit white card in dark mode for opaque figures */
+article figure {
+  margin-top: 1.5rem;
+  margin-bottom: 1.75rem;
 }
-html.dark article figure img {
-  background: rgb(255, 255, 255);
-  padding: 0.5rem;
+article figure img {
+  border-radius: 0.45rem;
+  border: 1px solid var(--tem-border);
 }
 article figure figcaption {
-  font-size: 0.92rem;
+  margin-top: 0.6rem;
 }
 article figure video {
   width: 100%;
-  border-radius: 0.375rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--tem-border);
+}
+
+/* Micrographs & diffraction patterns: dark instrument bezel in both themes */
+article figure.fig-micrograph img,
+article img.fig-micrograph {
+  background: var(--tem-canvas-bg);
+  padding: 0.5rem;
+  border: 1px solid var(--tem-canvas-border);
+}
+
+/* Clean monochrome diagrams / schematics: native look in dark mode */
+html.dark article figure.fig-diagram img,
+html.dark article img.fig-diagram {
+  background: transparent;
+  filter: invert(0.91) hue-rotate(180deg);
+  border-color: var(--tem-border);
+}
+
+/* Legacy opaque figures drawn on solid white */
+html.dark article figure.fig-light-card img,
+html.dark article img.fig-light-card {
+  background: #ffffff;
+  padding: 0.5rem;
+  border-color: var(--tem-border);
+}
+
+/* Embedded anywidget card polish */
+article .myst-anywidget,
+article [data-anywidget] {
+  font-family: var(--tem-font-ui);
 }
 
 /* ---------- Sidebar footer: lab logo (theme-swapped) ---------- */
@@ -351,6 +977,7 @@ article figure video {
 .myst-primary-sidebar-footer .msc-sidebar-logo img {
   display: block;
   margin: 0 !important;   /* the theme centers images with auto margins */
+  border: none;
 }
 html.dark .msc-logo-light {
   display: none;
@@ -369,7 +996,8 @@ div.article.footer.myst-primary-sidebar-footer {
 .myst-primary-sidebar-footer p a {
   display: block;
   width: 130px;
-  font-size: 0.95rem;
+  font-family: var(--tem-font-ui);
+  font-size: 0.92rem;
   font-weight: 600;
   white-space: nowrap;
   text-decoration: none;
@@ -386,9 +1014,21 @@ div.article.footer.myst-primary-sidebar-footer {
   opacity: 1;
 }
 
-/* KaTeX keeps a hidden, absolutely positioned copy of each formula for screen
-   readers. Anchor it to its formula, or it widens the page on a phone. */
-.katex { position: relative; }
+/* ---------- KaTeX & math polish ---------- */
+/* Anchor KaTeX's hidden MathML copy to its formula so it never widens a phone. */
+.katex {
+  position: relative;
+  font-size: var(--tem-katex-scale);
+  font-size-adjust: none;
+}
+.katex * {
+  font-size-adjust: none;
+}
+article .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+}
 
 /* The hover link after a heading never shows on a phone, but it can run past
    the right edge and make the page scroll sideways. */
@@ -406,7 +1046,6 @@ div.article.footer.myst-primary-sidebar-footer {
   max-height: none;
 }
 
-
 /* ---------- Phones (from the MATSCI 144 reader) ----------
    The group holding the search box keeps its content width by default, which
    pushes the top bar past a phone screen. Let it shrink. */
@@ -415,11 +1054,22 @@ div.article.footer.myst-primary-sidebar-footer {
 }
 @media (max-width: 639px) {
   article .katex-display > .katex {
-    font-size: 1.05em;
+    font-size: 1.02em;
   }
 }
 /* Keep KaTeX's hidden MathML copy inside boxes that scroll. */
 article .overflow-auto,
 article .overflow-x-auto {
   position: relative;
+}
+
+/* ---------- Work-in-progress sketch on the landing page (theme-swapped) ---------- */
+article img.msc-wip {
+  width: 100%;
+  height: auto;
+  margin: 1rem 0;
+}
+html.dark article img.msc-wip-light,
+html:not(.dark) article img.msc-wip-dark {
+  display: none;
 }

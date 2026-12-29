@@ -38,4 +38,4 @@ A placeholder figure.
 
 ## Citation and cross-references
 
-This sentence cites a review of 4DSTEM [@Ophus_2019]. The widget uses [](#eq-wavelength) from [](#sec-sample-equation), and the image is [](#fig-placeholder).
+This sentence cites a review of 4DSTEM [@doi:10.1017/S1431927619000497]. The widget uses [](#eq-wavelength) from [](#sec-sample-equation), and the image is [](#fig-placeholder).

@@ -1,0 +1,159 @@
+/* ============================================================
+   Shared design tokens & UI primitives for ITEM widgets.
+   Used by both inline anywidget embeds (inherits tokens from
+   style.css) and standalone /widgets/<name>/index.html pages.
+   ============================================================ */
+
+:root {
+  color-scheme: light dark;
+  --tem-bg: #ffffff;
+  --tem-surface: #f6f7f9;
+  --tem-surface-2: #eceff4;
+  --tem-border: rgba(15, 23, 42, 0.12);
+  --tem-border-strong: rgba(15, 23, 42, 0.22);
+  --tem-text: #181c24;
+  --tem-text-secondary: #4b5563;
+  --tem-muted: #647082;
+  --tem-accent: rgb(204, 0, 0);
+  --tem-accent-soft: rgba(204, 0, 0, 0.10);
+  --tem-accent-contrast: #ffffff;
+  --tem-canvas-bg: #0b0d12;
+  --tem-canvas-border: rgba(15, 23, 42, 0.18);
+  --tem-font-ui: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --tem-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html.dark {
+  --tem-bg: #0f1218;
+  --tem-surface: #161b24;
+  --tem-surface-2: #1f2633;
+  --tem-border: rgba(226, 232, 240, 0.11);
+  --tem-border-strong: rgba(226, 232, 240, 0.22);
+  --tem-text: #e4e8f0;
+  --tem-text-secondary: #b4bece;
+  --tem-muted: #8b96a9;
+  --tem-accent: #26e86c;
+  --tem-accent-soft: rgba(38, 232, 108, 0.14);
+  --tem-accent-contrast: #05140b;
+  --tem-accent-glow: 0 0 14px rgba(38, 232, 108, 0.42);
+  --tem-canvas-bg: #090b0f;
+  --tem-canvas-border: rgba(226, 232, 240, 0.14);
+}
+
+/* Standalone page fallback to OS preference when not overridden */
+@media (prefers-color-scheme: dark) {
+  html:not(.light):not(.dark) {
+    --tem-bg: #0f1218;
+    --tem-surface: #161b24;
+    --tem-surface-2: #1f2633;
+    --tem-border: rgba(226, 232, 240, 0.11);
+    --tem-border-strong: rgba(226, 232, 240, 0.22);
+    --tem-text: #e4e8f0;
+    --tem-text-secondary: #b4bece;
+    --tem-muted: #8b96a9;
+    --tem-accent: #26e86c;
+    --tem-accent-soft: rgba(38, 232, 108, 0.14);
+    --tem-accent-contrast: #05140b;
+    --tem-accent-glow: 0 0 14px rgba(38, 232, 108, 0.42);
+    --tem-canvas-bg: #090b0f;
+    --tem-canvas-border: rgba(226, 232, 240, 0.14);
+  }
+}
+
+/* ---------- Standalone QR / lecture page shell ---------- */
+.tem-standalone-body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--tem-bg);
+  color: var(--tem-text);
+  font-family: var(--tem-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tem-standalone-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--tem-border);
+  background: var(--tem-surface);
+}
+.tem-standalone-bar h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.tem-standalone-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+.tem-standalone-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--tem-accent);
+  text-decoration: none;
+}
+.tem-standalone-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.tem-standalone-theme-btn {
+  appearance: none;
+  border: 1px solid var(--tem-border-strong);
+  background: var(--tem-bg);
+  color: var(--tem-text);
+  font-family: var(--tem-font-ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.3rem 0.55rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+.tem-standalone-theme-btn:hover {
+  border-color: var(--tem-accent);
+  color: var(--tem-accent);
+}
+
+.tem-standalone-main {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* ---------- Shared widget card & controls ---------- */
+.tem-widget-card {
+  container-type: inline-size;
+  background: var(--tem-surface);
+  border: 1px solid var(--tem-border);
+  border-radius: 0.65rem;
+  padding: 1rem 1.15rem;
+  color: var(--tem-text);
+  font-family: var(--tem-font-ui);
+  box-sizing: border-box;
+}
+.tem-widget-num {
+  font-family: var(--tem-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.tem-widget-range {
+  width: 100%;
+  min-height: 2.5rem;
+  margin: 0;
+  accent-color: var(--tem-accent);
+  cursor: pointer;
+}
+.tem-widget-canvas-frame {
+  background: var(--tem-canvas-bg);
+  border: 1px solid var(--tem-canvas-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
