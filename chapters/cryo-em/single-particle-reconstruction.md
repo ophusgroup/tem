@@ -8,6 +8,4 @@ numbering:
 ```{admonition} Work in progress
 :class: note
 This chapter has not been written yet.
-
-test
 ```
