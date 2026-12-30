@@ -29,7 +29,7 @@ What does wave-like mean? When we say this, we refer to the fact that in reality
 Evolution of a free electron wavefunction from emission to detection.
 ::::
 
-However, make no mistake: free electrons are discrete particles! They are true "quanta," single excitations of the [electron field](wiki:Quantum_field_theory). This is why, when we measure electrons on a detector, we pick up sharp single positions (spikes) spread out at most over a few adjacent pixels [@doi:10.1119/1.16104]. The traces on the right of [](#fig-electron-emission-detection) show five electrons measured one at a time, each at a single position. We will never measure 0.5 of an electron on a [counting detector](../detectors/electron-counting.md). If the detector is thin enough that an incoming electron passes through it, the electron will still be counted once, but will deposit only part of its energy.
+However, make no mistake: free electrons are discrete particles! They are "quanta," single excitations of the [electron field](wiki:Quantum_field_theory). This is why, when we measure electrons on a detector, we pick up sharp single positions (spikes) spread out at most over a few adjacent pixels [@doi:10.1119/1.16104]. The traces on the right of [](#fig-electron-emission-detection) show five electrons measured one at a time, each at a single position. We will never measure 0.5 of an electron on a [counting detector](../detectors/electron-counting.md). If the detector is thin enough that an incoming electron passes through it, the electron will still be counted once, but will deposit only part of its energy.
 
 In TEM, the wave-like behavior of electrons is very important. It allows for phase contrast imaging, where constructive and destructive [interference](wiki:Wave_interference) effects change the probability of measuring electrons at a given position or momentum. To calculate these probabilities, we use quantum mechanics (QM), specifically the [Schrödinger equation](wiki:Schrödinger_equation) [@doi:10.1103/PhysRev.28.1049]. Note that since we are not (typically) concerned with the spin of individual free electrons, we can skip using the more accurate and complex [Dirac equation](wiki:Dirac_equation) [@doi:10.1098/rspa.1928.0023].
 
@@ -86,7 +86,7 @@ $$
 \psi(\mathbf{r}, z),
 $$ (eq-paraxial)
 
-where $\mathbf{r} = (x, y)$, $\lambda$ is the electron wavelength, $\nabla_{xy}^2 = \partial^2 / \partial x^2 + \partial^2 / \partial y^2$ is the 2D Laplacian, and $\sigma = 2 \pi m e \lambda / h^2$ is the beam-sample interaction constant, where $m$ is the electron mass and $h$ is the Planck constant.
+where $\psi$ is now the slowly varying component of the wavefunction, $\mathbf{r} = (x, y)$, $\lambda$ is the electron wavelength, $\nabla_{xy}^2 = \partial^2 / \partial x^2 + \partial^2 / \partial y^2$ is the 2D Laplacian, and $\sigma = 2 \pi m e \lambda / h^2$ is the beam-sample interaction constant, where $m$ is the electron mass and $h$ is the Planck constant.
 
 (sec-electron-wavelength)=
 ## Electron wavelength
@@ -117,7 +117,7 @@ m
 \end{aligned}
 $$ (eq-relativistic-mass)
 
-where $\gamma$ is the [Lorentz factor](wiki:Lorentz_factor) [@doi:10.1007/978-94-015-3445-1_5]. At 300 kV, these corrections change the wavelength from 2.24 to 1.97 pm (12% shorter) and increase the mass by 59%. We use these values of $\lambda$ and $m$ in [](#eq-paraxial).
+where $\gamma$ is the [Lorentz factor](wiki:Lorentz_factor) [@doi:10.1007/978-94-015-3445-1_5]. At 300 kV, these corrections change the wavelength from 2.24 to 1.97 pm (12% shorter) and increase the mass by 59%. We use these values of $\lambda$ and $m$ in Equation [](#eq-paraxial).
 
 :::{anywidget} ../../widgets/electron-calculator/widget.js
 :::
@@ -135,7 +135,7 @@ One last point to consider: when picturing how electron wavefunctions evolve in 
 (sec-appendix-paraxial)=
 ## Appendix A: Paraxial equation
 
-This appendix derives the paraxial equation [](#eq-paraxial) from the full Schrödinger equation in operator form. We write the full wavefunction as $\Psi$ and the slowly varying component used in the rest of this book as $\psi$. As in the main text, $\mathbf{r} = (x, y)$ is the 2D position perpendicular to the beam and $z$ is the position along the beam. The operators $\nabla$ and $\nabla^2$ are the 3D gradient and Laplacian, and $\nabla_{xy}^2$ is the 2D Laplacian.
+This appendix derives the paraxial equation, Equation [](#eq-paraxial), from the full Schrödinger equation in operator form. We write the full wavefunction in Equation [](#eq-schrodinger-time) as $\psi_{\mathrm{full}}$ and the slowly varying component used in the rest of this book as $\psi$. As in the main text, $\mathbf{r} = (x, y)$ is the 2D position perpendicular to the beam and $z$ is the position along the beam. The operators $\nabla$ and $\nabla^2$ are the 3D gradient and Laplacian, and $\nabla_{xy}^2$ is the 2D Laplacian.
 
 ### Operator equation
 
@@ -143,10 +143,10 @@ The time evolution of the full wavefunction is given by
 
 $$
 \begin{aligned}
-i \hbar \frac{\partial}{\partial t} \Psi(\mathbf{r}, z, t)
-&= \hat{H} \Psi(\mathbf{r}, z, t) \\[0.5em]
-&= \left( \hat{T} + \hat{V} \right) \Psi(\mathbf{r}, z, t) \\[0.5em]
-&= \left( \frac{\hat{\mathbf{p}}^2}{2 m} + \hat{V} \right) \Psi(\mathbf{r}, z, t),
+i \hbar \frac{\partial}{\partial t} \psi_{\mathrm{full}}(\mathbf{r}, z, t)
+&= \hat{H} \psi_{\mathrm{full}}(\mathbf{r}, z, t) \\[0.5em]
+&= \left( \hat{T} + \hat{V} \right) \psi_{\mathrm{full}}(\mathbf{r}, z, t) \\[0.5em]
+&= \left( \frac{\hat{\mathbf{p}}^2}{2 m} + \hat{V} \right) \psi_{\mathrm{full}}(\mathbf{r}, z, t),
 \end{aligned}
 $$ (eq-schrodinger-operator)
 
@@ -163,13 +163,13 @@ $$ (eq-position-operators)
 where the electron charge is $-e$. Inserting these operators gives
 
 $$
-i \hbar \frac{\partial}{\partial t} \Psi(\mathbf{r}, z, t)
+i \hbar \frac{\partial}{\partial t} \psi_{\mathrm{full}}(\mathbf{r}, z, t)
 =
 \left[
 -\frac{\hbar^2}{2 m} \nabla^2
 - e V(\mathbf{r}, z, t)
 \right]
-\Psi(\mathbf{r}, z, t).
+\psi_{\mathrm{full}}(\mathbf{r}, z, t).
 $$ (eq-schrodinger-position)
 
 ### Time-independent equation
@@ -177,22 +177,22 @@ $$ (eq-schrodinger-position)
 If the potential does not change while the electron passes through, $V(\mathbf{r}, z, t) = V(\mathbf{r}, z)$ and the time dependence separates out as
 
 $$
-\Psi(\mathbf{r}, z, t) = \Psi(\mathbf{r}, z) e^{-i E t / \hbar},
+\psi_{\mathrm{full}}(\mathbf{r}, z, t) = \psi_{\mathrm{full}}(\mathbf{r}, z) e^{-i E t / \hbar},
 $$ (eq-separation)
 
-where $E$ is the energy of the electron. The time derivative on the left side of [](#eq-schrodinger-position) is then a multiplication by $E$. Canceling the factor $e^{-i E t / \hbar}$ from both sides gives
+where $E$ is the energy of the electron. The time derivative on the left side of Equation [](#eq-schrodinger-position) is then a multiplication by $E$. Canceling the factor $e^{-i E t / \hbar}$ from both sides gives
 
 $$
 \left[
 -\frac{\hbar^2}{2 m} \nabla^2
 - e V(\mathbf{r}, z)
 \right]
-\Psi(\mathbf{r}, z)
+\psi_{\mathrm{full}}(\mathbf{r}, z)
 =
-E \Psi(\mathbf{r}, z).
+E \psi_{\mathrm{full}}(\mathbf{r}, z).
 $$ (eq-time-independent)
 
-Far from the sample $V = 0$ and the electron is a plane wave with wavelength $\lambda$, which sets the energy term to $E = h^2 / (2 m \lambda^2)$. Multiplying [](#eq-time-independent) by $-2 m/\hbar^2$ and moving all terms to the left side, the two constants become
+Far from the sample $V = 0$ and the electron is a plane wave with wavelength $\lambda$, which sets the energy term to $E = h^2 / (2 m \lambda^2)$. Multiplying Equation [](#eq-time-independent) by $-2 m/\hbar^2$ and moving all terms to the left side, the two constants become
 
 $$
 \begin{aligned}
@@ -204,26 +204,26 @@ $$
 where $\sigma = 2 \pi m e \lambda / h^2$ is the interaction constant. This gives
 
 $$
-\nabla^2 \Psi(\mathbf{r}, z)
-+ \frac{4 \pi^2}{\lambda^2} \Psi(\mathbf{r}, z)
-+ \frac{4 \pi \sigma}{\lambda} V(\mathbf{r}, z) \Psi(\mathbf{r}, z)
+\nabla^2 \psi_{\mathrm{full}}(\mathbf{r}, z)
++ \frac{4 \pi^2}{\lambda^2} \psi_{\mathrm{full}}(\mathbf{r}, z)
++ \frac{4 \pi \sigma}{\lambda} V(\mathbf{r}, z) \psi_{\mathrm{full}}(\mathbf{r}, z)
 = 0.
 $$ (eq-helmholtz)
 
-This equation also holds for relativistic electrons if we use the relativistic wavelength [](#eq-relativistic-wavelength) and mass [](#eq-relativistic-mass), neglecting spin and a very small term which scales as $V^2$ [@doi:10.1143/JPSJ.16.2226].
+This equation also holds for relativistic electrons if we use the relativistic wavelength and mass from Equations [](#eq-relativistic-wavelength) and [](#eq-relativistic-mass), neglecting spin and a very small term which scales as $V^2$ [@doi:10.1143/JPSJ.16.2226].
 
 ### Equation with backscattered electrons
 
 Fast electrons travel mostly along the beam direction $z$. We can therefore factor out the rapidly oscillating plane wave
 
 $$
-\Psi(\mathbf{r}, z) = \psi(\mathbf{r}, z) e^{2 \pi i z / \lambda},
+\psi_{\mathrm{full}}(\mathbf{r}, z) = \psi(\mathbf{r}, z) e^{2 \pi i z / \lambda},
 $$ (eq-fast-wave)
 
 leaving the slowly varying component $\psi(\mathbf{r}, z)$. The second derivative along $z$ becomes
 
 $$
-\frac{\partial^2 \Psi}{\partial z^2}
+\frac{\partial^2 \psi_{\mathrm{full}}}{\partial z^2}
 =
 \left[
 \frac{\partial^2 \psi}{\partial z^2}
@@ -233,7 +233,7 @@ $$
 e^{2 \pi i z / \lambda}.
 $$
 
-Substituting this expression into [](#eq-helmholtz), the last term cancels and we obtain
+Substituting this expression into Equation [](#eq-helmholtz), the last term cancels and we obtain
 
 $$
 \frac{\partial^2 \psi}{\partial z^2}
@@ -243,7 +243,7 @@ $$
 = 0.
 $$ (eq-schrodinger-backscatter)
 
-This step is exact. [](#eq-schrodinger-backscatter) is second order in $z$ and has solutions which travel in both directions, so it includes the backscattered electrons. In this form, a plane wave traveling backwards is $\psi = e^{-4 \pi i z / \lambda}$, which varies rapidly along $z$.
+This step is exact. Equation [](#eq-schrodinger-backscatter) is second order in $z$ and has solutions which travel in both directions, so it includes the backscattered electrons. In this form, a plane wave traveling backwards is $\psi = e^{-4 \pi i z / \lambda}$, which varies rapidly along $z$.
 
 ### Paraxial approximation
 
@@ -255,7 +255,7 @@ $$
 \left| \frac{4 \pi}{\lambda} \frac{\partial \psi}{\partial z} \right|.
 $$
 
-Dropping the second derivative removes the backscattered electrons. Solving [](#eq-schrodinger-backscatter) for the first derivative then gives
+Dropping the second derivative removes the backscattered electrons. Solving Equation [](#eq-schrodinger-backscatter) for the first derivative then gives
 
 $$
 \begin{aligned}
@@ -270,7 +270,7 @@ $$
 \end{aligned}
 $$
 
-which is the paraxial equation [](#eq-paraxial). The first term describes how the wave spreads out as it propagates, and the second term describes the phase shift from the sample potential. The [multislice method](../simulation/multislice.md) solves this equation numerically by alternating between these terms.
+which is the paraxial equation, Equation [](#eq-paraxial). The first term describes how the wave spreads out as it propagates, and the second term describes the phase shift from the sample potential. The [multislice method](../simulation/multislice.md) solves this equation numerically by alternating between these terms.
 
 The paraxial equation replaces spherical wavefronts with parabolic ones. For an electron traveling at an angle $\alpha$ from the optic axis, the phase error after a distance $z$ is approximately $\pi z \alpha^4 / (4 \lambda)$, or 0.25 rad for a 100 nm thick sample at 300 kV and $\alpha = 50$ mrad.
 
@@ -278,34 +278,34 @@ The paraxial equation replaces spherical wavefronts with parabolic ones. For an 
 %
 % ### Spherical waves
 %
-% In free space, one solution of [](#eq-helmholtz) is a plane wave $e^{2 \pi i z / \lambda}$. Another is an outgoing spherical wave
+% In free space, one solution of Equation [](#eq-helmholtz) is a plane wave $e^{2 \pi i z / \lambda}$. Another is an outgoing spherical wave
 %
 % $$
-% \Psi(\mathbf{r}, z) = \frac{e^{2 \pi i R / \lambda}}{R},
+% \psi_{\mathrm{full}}(\mathbf{r}, z) = \frac{e^{2 \pi i R / \lambda}}{R},
 % $$ (eq-spherical-wave)
 %
 % where $R = \sqrt{x^2 + y^2 + z^2}$ is the 3D distance from the point where the wave is emitted, which we place at the origin. When a plane wave is incident on a sample, we can write the exact solution as the sum of the incident wave and spherical waves emitted from every position $(\mathbf{r}', z')$ where the potential is nonzero [@doi:10.1103/PhysRev.79.469]:
 %
 % $$
 % \begin{aligned}
-% \Psi(\mathbf{r}, z)
+% \psi_{\mathrm{full}}(\mathbf{r}, z)
 % &= e^{2 \pi i z / \lambda} \\[0.5em]
 % &\quad + \frac{\sigma}{\lambda}
-% \int V(\mathbf{r}', z') \Psi(\mathbf{r}', z')
+% \int V(\mathbf{r}', z') \psi_{\mathrm{full}}(\mathbf{r}', z')
 % \frac{e^{2 \pi i R' / \lambda}}{R'}
 % \, d^2 \mathbf{r}' \, dz',
 % \end{aligned}
 % $$ (eq-scattering-integral)
 %
-% where $R' = \sqrt{|\mathbf{r} - \mathbf{r}'|^2 + (z - z')^2}$ is the 3D distance between the two positions. The spherical waves travel in all directions, including back towards the source. Because $\Psi$ also appears inside the integral, this expression includes electrons which scatter more than once.
+% where $R' = \sqrt{|\mathbf{r} - \mathbf{r}'|^2 + (z - z')^2}$ is the 3D distance between the two positions. The spherical waves travel in all directions, including back towards the source. Because $\psi_{\mathrm{full}}$ also appears inside the integral, this expression includes electrons which scatter more than once.
 %
-% The spherical wave [](#eq-spherical-wave) has a paraxial form. Close to the optic axis $R \approx z + |\mathbf{r}|^2 / (2 z)$, and after factoring out the fast plane wave we are left with
+% The spherical wave in Equation [](#eq-spherical-wave) has a paraxial form. Close to the optic axis $R \approx z + |\mathbf{r}|^2 / (2 z)$, and after factoring out the fast plane wave we are left with
 %
 % $$
 % \psi(\mathbf{r}, z) = \frac{1}{z} \exp \left[ \frac{i \pi |\mathbf{r}|^2}{\lambda z} \right],
 % $$ (eq-paraxial-spherical-wave)
 %
-% which is an exact solution of [](#eq-paraxial) in free space. For an electron traveling at an angle $\alpha$ from the optic axis, the phase error of this approximation after a distance $z$ is approximately $\pi z \alpha^4 / (4 \lambda)$. This error is 0.25 rad for a 100 nm thick sample at 300 kV and $\alpha = 50$ mrad.
+% which is an exact solution of Equation [](#eq-paraxial) in free space. For an electron traveling at an angle $\alpha$ from the optic axis, the phase error of this approximation after a distance $z$ is approximately $\pi z \alpha^4 / (4 \lambda)$. This error is 0.25 rad for a 100 nm thick sample at 300 kV and $\alpha = 50$ mrad.
 
 (sec-appendix-electrons-in-column)=
 ## Appendix B: Electrons in the column
@@ -328,7 +328,7 @@ $$
 d = \frac{e v}{I}.
 $$ (eq-electron-spacing)
 
-An electron travels through a column of length $L$ in a time $t = L / v$, where the velocity follows from the relativistic mass [](#eq-relativistic-mass):
+An electron travels through a column of length $L$ in a time $t = L / v$, where the velocity follows from the relativistic mass in Equation [](#eq-relativistic-mass):
 
 $$
 \begin{aligned}

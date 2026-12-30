@@ -1215,13 +1215,14 @@ article .overflow-x-auto {
   position: relative;
 }
 
-/* ---------- Work-in-progress sketch on the landing page (theme-swapped) ---------- */
+/* ---------- Figures with a light and a dark image ---------- */
 article img.msc-wip {
   width: 100%;
   height: auto;
   margin: 1rem 0;
 }
-html.dark article img.msc-wip-light,
-html:not(.dark) article img.msc-wip-dark {
+/* Not limited to article: the previews on "Figure 1.3.1" links open outside it. */
+html.dark img.msc-wip-light,
+html:not(.dark) img.msc-wip-dark {
   display: none;
 }

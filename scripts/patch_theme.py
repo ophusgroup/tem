@@ -556,8 +556,10 @@ _RUNTIME = """
           prev=(afterSlash==='\\u2202'||afterSlash==='\\u0394')?'PREFIX':'VAR';
           continue;
         }
-        // Prefix operators (∂, ∂², Δ): zero gap after them (∂z, ∂ψ, ΔE)
-        var prefix=!frac&&(txt.charAt(0)==='\\u2202'||txt.charAt(0)==='\\u0394');
+        // Prefix operators (∂, ∂², Δ, and differential d, d², d³):
+        // zero gap after them (∂z, ∂ψ, ΔE, dx, dy, dk_x, d²k).
+        var prefix=!frac&&(txt.charAt(0)==='\\u2202'||txt.charAt(0)==='\\u0394'||
+                           txt==='d'||txt==='d2'||txt==='d3');
         if(frac){
           if(prev==='FRAC'){
             c.classList.add('tem-mg-frac');
