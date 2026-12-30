@@ -4,3 +4,4 @@
 # Never remove or reuse a name once its code is printed; change its page instead.
 wave  widgets/electron-wavelength/
 electrons-as-waves  chapters/foundations/electrons-as-waves/
+fourier-transforms  chapters/foundations/fourier-transforms/

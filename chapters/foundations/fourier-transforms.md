@@ -5,6 +5,10 @@ numbering:
   enumerator: "1.3.%s"
 ---
 
+:::{anywidget} ../../widgets/qr-code/widget.js
+{"name": "fourier-transforms"}
+:::
+
 (sec-spatial-frequencies)=
 ## Spatial frequencies
 
