@@ -396,7 +396,8 @@ function render({ model, el }) {
   function tick(now) {
     frame = 0;
     if (!playing || !visible) return;
-    clock += Math.max(0, Math.min(now - last, 100));   // a frame can start before the click last = now;
+    // The time of the first frame can be slightly before the click
+    clock += Math.max(0, Math.min(now - last, 100)); last = now;
     if (clock > duration + HOLD) clock = 0;
     draw(); frame = requestAnimationFrame(tick);
   }
