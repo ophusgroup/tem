@@ -1,8 +1,8 @@
 ---
 title: Spectroscopy simulation
-subtitle: Chapter 3.9
+subtitle: Chapter 3.10
 numbering:
-  enumerator: "3.9.%s"
+  enumerator: "3.10.%s"
 ---
 
 ```{admonition} Work in progress

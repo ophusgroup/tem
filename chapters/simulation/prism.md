@@ -1,8 +1,8 @@
 ---
 title: PRISM
-subtitle: Chapter 3.8
+subtitle: Chapter 3.9
 numbering:
-  enumerator: "3.8.%s"
+  enumerator: "3.9.%s"
 ---
 
 ```{admonition} Work in progress

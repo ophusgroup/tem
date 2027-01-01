@@ -61,7 +61,8 @@ project:
         - file: chapters/simulation/multislice.md
         - file: chapters/simulation/frozen-phonons.md
         - file: chapters/simulation/simulating-hrtem-images.md
-        - file: chapters/simulation/simulating-stem-and-diffraction.md
+        - file: chapters/simulation/simulating-diffraction-patterns.md
+        - file: chapters/simulation/simulating-stem-images.md
         - file: chapters/simulation/prism.md
         - file: chapters/simulation/spectroscopy-simulation.md
         - file: chapters/simulation/simulation-accuracy.md

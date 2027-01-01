@@ -1,5 +1,5 @@
 ---
-title: STEM and diffraction simulation
+title: Diffraction simulation
 subtitle: Chapter 3.7
 numbering:
   enumerator: "3.7.%s"

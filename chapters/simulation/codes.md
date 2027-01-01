@@ -1,8 +1,8 @@
 ---
 title: Codes
-subtitle: Chapter 3.11
+subtitle: Chapter 3.12
 numbering:
-  enumerator: "3.11.%s"
+  enumerator: "3.12.%s"
 ---
 
 ```{admonition} Work in progress
