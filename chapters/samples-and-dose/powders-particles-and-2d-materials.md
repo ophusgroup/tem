@@ -1,8 +1,8 @@
 ---
 title: Powders, particles, and 2D materials
-subtitle: Chapter 4.2
+subtitle: Chapter 5.2
 numbering:
-  enumerator: "4.2.%s"
+  enumerator: "5.2.%s"
 ---
 
 ```{admonition} Work in progress

@@ -1,8 +1,8 @@
 ---
 title: Electron detection
-subtitle: Chapter 3.1
+subtitle: Chapter 4.1
 numbering:
-  enumerator: "3.1.%s"
+  enumerator: "4.1.%s"
 ---
 
 ```{admonition} Work in progress

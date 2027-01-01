@@ -1,8 +1,8 @@
 ---
 title: Quantitative STEM
-subtitle: Chapter 7.8
+subtitle: Chapter 8.8
 numbering:
-  enumerator: "7.8.%s"
+  enumerator: "8.8.%s"
 ---
 
 ```{admonition} Work in progress

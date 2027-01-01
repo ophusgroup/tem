@@ -1,8 +1,8 @@
 ---
 title: 3D electron diffraction and MicroED
-subtitle: Chapter 5.10
+subtitle: Chapter 6.10
 numbering:
-  enumerator: "5.10.%s"
+  enumerator: "6.10.%s"
 ---
 
 ```{admonition} Work in progress

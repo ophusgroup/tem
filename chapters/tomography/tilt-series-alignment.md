@@ -1,8 +1,8 @@
 ---
 title: Tilt series alignment
-subtitle: Chapter 10.3
+subtitle: Chapter 11.3
 numbering:
-  enumerator: "10.3.%s"
+  enumerator: "11.3.%s"
 ---
 
 ```{admonition} Work in progress

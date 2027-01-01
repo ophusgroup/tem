@@ -1,8 +1,8 @@
 ---
 title: Vitrification
-subtitle: Chapter 11.1
+subtitle: Chapter 12.1
 numbering:
-  enumerator: "11.1.%s"
+  enumerator: "12.1.%s"
 ---
 
 ```{admonition} Work in progress

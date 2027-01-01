@@ -1,8 +1,8 @@
 ---
 title: Frozen phonons
-subtitle: Chapter 13.5
+subtitle: Chapter 3.5
 numbering:
-  enumerator: "13.5.%s"
+  enumerator: "3.5.%s"
 ---
 
 ```{admonition} Work in progress

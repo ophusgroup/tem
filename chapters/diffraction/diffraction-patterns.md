@@ -1,8 +1,8 @@
 ---
 title: Diffraction patterns
-subtitle: Chapter 5.1
+subtitle: Chapter 6.1
 numbering:
-  enumerator: "5.1.%s"
+  enumerator: "6.1.%s"
 ---
 
 ```{admonition} Work in progress

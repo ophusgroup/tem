@@ -1,8 +1,8 @@
 ---
 title: Compositional analysis
-subtitle: Chapter 9.8
+subtitle: Chapter 10.8
 numbering:
-  enumerator: "9.8.%s"
+  enumerator: "10.8.%s"
 ---
 
 ```{admonition} Work in progress

@@ -1,8 +1,8 @@
 ---
 title: Thickness fringes and bend contours
-subtitle: Chapter 6.3
+subtitle: Chapter 7.3
 numbering:
-  enumerator: "6.3.%s"
+  enumerator: "7.3.%s"
 ---
 
 ```{admonition} Work in progress

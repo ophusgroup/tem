@@ -1,8 +1,8 @@
 ---
 title: Missing wedge
-subtitle: Chapter 10.5
+subtitle: Chapter 11.5
 numbering:
-  enumerator: "10.5.%s"
+  enumerator: "11.5.%s"
 ---
 
 ```{admonition} Work in progress

@@ -1,8 +1,8 @@
 ---
 title: Data rates and compression
-subtitle: Chapter 3.9
+subtitle: Chapter 4.9
 numbering:
-  enumerator: "3.9.%s"
+  enumerator: "4.9.%s"
 ---
 
 ```{admonition} Work in progress

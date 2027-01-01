@@ -1,8 +1,8 @@
 ---
 title: Differential phase contrast
-subtitle: Chapter 8.2
+subtitle: Chapter 9.2
 numbering:
-  enumerator: "8.2.%s"
+  enumerator: "9.2.%s"
 ---
 
 ```{admonition} Work in progress

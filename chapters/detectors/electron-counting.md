@@ -1,8 +1,8 @@
 ---
 title: Electron counting
-subtitle: Chapter 3.5
+subtitle: Chapter 4.5
 numbering:
-  enumerator: "3.5.%s"
+  enumerator: "4.5.%s"
 ---
 
 ```{admonition} Work in progress

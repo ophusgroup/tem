@@ -1,8 +1,8 @@
 ---
 title: Low-dose methods
-subtitle: Chapter 4.8
+subtitle: Chapter 5.8
 numbering:
-  enumerator: "4.8.%s"
+  enumerator: "5.8.%s"
 ---
 
 ```{admonition} Work in progress

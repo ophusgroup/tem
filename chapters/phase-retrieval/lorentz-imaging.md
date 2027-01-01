@@ -1,8 +1,8 @@
 ---
 title: Lorentz imaging
-subtitle: Chapter 8.9
+subtitle: Chapter 9.9
 numbering:
-  enumerator: "8.9.%s"
+  enumerator: "9.9.%s"
 ---
 
 ```{admonition} Work in progress

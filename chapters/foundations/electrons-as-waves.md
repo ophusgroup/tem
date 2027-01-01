@@ -1,10 +1,10 @@
 ---
 title: Electron waves
+site:
+  outline_maxdepth: 1
 subtitle: Chapter 1.2
 numbering:
   enumerator: "1.2.%s"
-site:
-  outline_maxdepth: 1
 ---
 
 :::{anywidget} ../../widgets/qr-code/widget.js
@@ -117,7 +117,7 @@ m
 \end{aligned}
 $$ (eq-relativistic-mass)
 
-where $\gamma$ is the [Lorentz factor](wiki:Lorentz_factor) [@doi:10.1007/978-94-015-3445-1_5]. At 300 kV, these corrections change the wavelength from 2.24 to 1.97 pm (12% shorter) and increase the mass by 59%. We use these values of $\lambda$ and $m$ in Equation [](#eq-paraxial).
+where $\gamma$ is the [Lorentz factor](wiki:Lorentz_factor) [@doi:10.1007/978-94-015-3445-1_5]. At 300 kV, these corrections change the wavelength from 2.24 to 1.97 pm (12% shorter) and increase the mass by 59%. We use these values of $\lambda$ and $m$ in Equation [](#eq-paraxial). [Constants and units](../../constants.md) lists them for common voltages.
 
 :::{anywidget} ../../widgets/electron-calculator/widget.js
 :::

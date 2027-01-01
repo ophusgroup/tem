@@ -1,8 +1,8 @@
 ---
 title: HRTEM simulation
-subtitle: Chapter 13.6
+subtitle: Chapter 3.6
 numbering:
-  enumerator: "13.6.%s"
+  enumerator: "3.6.%s"
 ---
 
 ```{admonition} Work in progress

@@ -1,8 +1,8 @@
 ---
 title: Chemical and 4DSTEM tomography
-subtitle: Chapter 10.7
+subtitle: Chapter 11.7
 numbering:
-  enumerator: "10.7.%s"
+  enumerator: "11.7.%s"
 ---
 
 ```{admonition} Work in progress

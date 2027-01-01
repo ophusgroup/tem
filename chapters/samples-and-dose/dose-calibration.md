@@ -1,8 +1,8 @@
 ---
 title: Dose calibration
-subtitle: Chapter 4.7
+subtitle: Chapter 5.7
 numbering:
-  enumerator: "4.7.%s"
+  enumerator: "5.7.%s"
 ---
 
 ```{admonition} Work in progress

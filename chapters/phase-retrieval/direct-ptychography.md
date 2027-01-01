@@ -1,8 +1,8 @@
 ---
 title: Direct ptychography
-subtitle: Chapter 8.4
+subtitle: Chapter 9.4
 numbering:
-  enumerator: "8.4.%s"
+  enumerator: "9.4.%s"
 ---
 
 ```{admonition} Work in progress

@@ -1,8 +1,8 @@
 ---
 title: Dislocations and defects
-subtitle: Chapter 6.4
+subtitle: Chapter 7.4
 numbering:
-  enumerator: "6.4.%s"
+  enumerator: "7.4.%s"
 ---
 
 ```{admonition} Work in progress

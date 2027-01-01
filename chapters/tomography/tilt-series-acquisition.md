@@ -1,8 +1,8 @@
 ---
 title: Tilt series acquisition
-subtitle: Chapter 10.2
+subtitle: Chapter 11.2
 numbering:
-  enumerator: "10.2.%s"
+  enumerator: "11.2.%s"
 ---
 
 ```{admonition} Work in progress

@@ -1,8 +1,8 @@
 ---
 title: Focal-series reconstruction
-subtitle: Chapter 8.7
+subtitle: Chapter 9.7
 numbering:
-  enumerator: "8.7.%s"
+  enumerator: "9.7.%s"
 ---
 
 ```{admonition} Work in progress

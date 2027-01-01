@@ -1,8 +1,8 @@
 ---
 title: Multislice ptychography
-subtitle: Chapter 8.6
+subtitle: Chapter 9.6
 numbering:
-  enumerator: "8.6.%s"
+  enumerator: "9.6.%s"
 ---
 
 ```{admonition} Work in progress

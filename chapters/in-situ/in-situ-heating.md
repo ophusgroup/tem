@@ -1,8 +1,8 @@
 ---
 title: In situ heating
-subtitle: Chapter 12.2
+subtitle: Chapter 13.2
 numbering:
-  enumerator: "12.2.%s"
+  enumerator: "13.2.%s"
 ---
 
 ```{admonition} Work in progress

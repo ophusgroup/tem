@@ -1,8 +1,8 @@
 ---
 title: Cryo-ET
-subtitle: Chapter 11.11
+subtitle: Chapter 12.11
 numbering:
-  enumerator: "11.11.%s"
+  enumerator: "12.11.%s"
 ---
 
 ```{admonition} Work in progress

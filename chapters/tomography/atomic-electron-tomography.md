@@ -1,8 +1,8 @@
 ---
 title: Atomic electron tomography
-subtitle: Chapter 10.6
+subtitle: Chapter 11.6
 numbering:
-  enumerator: "10.6.%s"
+  enumerator: "11.6.%s"
 ---
 
 ```{admonition} Work in progress

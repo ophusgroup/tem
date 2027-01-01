@@ -1,8 +1,8 @@
 ---
 title: Depth sectioning
-subtitle: Chapter 7.9
+subtitle: Chapter 8.9
 numbering:
-  enumerator: "7.9.%s"
+  enumerator: "8.9.%s"
 ---
 
 ```{admonition} Work in progress

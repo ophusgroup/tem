@@ -1,8 +1,8 @@
 ---
 title: Bright field and dark field
-subtitle: Chapter 6.2
+subtitle: Chapter 7.2
 numbering:
-  enumerator: "6.2.%s"
+  enumerator: "7.2.%s"
 ---
 
 ```{admonition} Work in progress

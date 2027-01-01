@@ -1,8 +1,8 @@
 ---
 title: Convergent-beam electron diffraction
-subtitle: Chapter 5.4
+subtitle: Chapter 6.4
 numbering:
-  enumerator: "5.4.%s"
+  enumerator: "6.4.%s"
 ---
 
 ```{admonition} Work in progress

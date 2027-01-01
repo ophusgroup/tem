@@ -1,8 +1,8 @@
 ---
 title: Focused ion beam
-subtitle: Chapter 4.4
+subtitle: Chapter 5.4
 numbering:
-  enumerator: "4.4.%s"
+  enumerator: "5.4.%s"
 ---
 
 ```{admonition} Work in progress

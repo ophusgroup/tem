@@ -1,8 +1,8 @@
 ---
 title: STEM probes
-subtitle: Chapter 7.1
+subtitle: Chapter 8.1
 numbering:
-  enumerator: "7.1.%s"
+  enumerator: "8.1.%s"
 ---
 
 ```{admonition} Work in progress

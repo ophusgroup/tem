@@ -1,8 +1,8 @@
 ---
 title: CTF estimation
-subtitle: Chapter 11.4
+subtitle: Chapter 12.4
 numbering:
-  enumerator: "11.4.%s"
+  enumerator: "12.4.%s"
 ---
 
 ```{admonition} Work in progress

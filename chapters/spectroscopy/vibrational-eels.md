@@ -1,8 +1,8 @@
 ---
 title: Vibrational EELS
-subtitle: Chapter 9.3
+subtitle: Chapter 10.3
 numbering:
-  enumerator: "9.3.%s"
+  enumerator: "10.3.%s"
 ---
 
 ```{admonition} Work in progress

@@ -1,8 +1,8 @@
 ---
 title: Phase problem
-subtitle: Chapter 8.1
+subtitle: Chapter 9.1
 numbering:
-  enumerator: "8.1.%s"
+  enumerator: "9.1.%s"
 ---
 
 ```{admonition} Work in progress

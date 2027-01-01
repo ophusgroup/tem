@@ -1,8 +1,8 @@
 ---
 title: STEM detectors
-subtitle: Chapter 3.6
+subtitle: Chapter 4.6
 numbering:
-  enumerator: "3.6.%s"
+  enumerator: "4.6.%s"
 ---
 
 ```{admonition} Work in progress

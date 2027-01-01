@@ -1,8 +1,8 @@
 ---
 title: Selected-area diffraction
-subtitle: Chapter 5.2
+subtitle: Chapter 6.2
 numbering:
-  enumerator: "5.2.%s"
+  enumerator: "6.2.%s"
 ---
 
 ```{admonition} Work in progress

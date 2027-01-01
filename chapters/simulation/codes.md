@@ -1,8 +1,8 @@
 ---
-title: Image simulation
-subtitle: Chapter 13.1
+title: Codes
+subtitle: Chapter 3.11
 numbering:
-  enumerator: "13.1.%s"
+  enumerator: "3.11.%s"
 ---
 
 ```{admonition} Work in progress

@@ -1,8 +1,8 @@
 ---
 title: Fourier slice theorem
-subtitle: Chapter 10.1
+subtitle: Chapter 11.1
 numbering:
-  enumerator: "10.1.%s"
+  enumerator: "11.1.%s"
 ---
 
 ```{admonition} Work in progress

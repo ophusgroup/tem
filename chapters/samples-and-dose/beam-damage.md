@@ -1,8 +1,8 @@
 ---
 title: Beam damage
-subtitle: Chapter 4.6
+subtitle: Chapter 5.6
 numbering:
-  enumerator: "4.6.%s"
+  enumerator: "5.6.%s"
 ---
 
 ```{admonition} Work in progress

@@ -1,8 +1,8 @@
 ---
 title: Orientation and phase mapping
-subtitle: Chapter 5.7
+subtitle: Chapter 6.7
 numbering:
-  enumerator: "5.7.%s"
+  enumerator: "6.7.%s"
 ---
 
 ```{admonition} Work in progress

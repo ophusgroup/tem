@@ -1,8 +1,8 @@
 ---
 title: Mechanical testing
-subtitle: Chapter 12.5
+subtitle: Chapter 13.5
 numbering:
-  enumerator: "12.5.%s"
+  enumerator: "13.5.%s"
 ---
 
 ```{admonition} Work in progress

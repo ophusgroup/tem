@@ -1,8 +1,8 @@
 ---
 title: Precession electron diffraction
-subtitle: Chapter 5.5
+subtitle: Chapter 6.5
 numbering:
-  enumerator: "5.5.%s"
+  enumerator: "6.5.%s"
 ---
 
 ```{admonition} Work in progress

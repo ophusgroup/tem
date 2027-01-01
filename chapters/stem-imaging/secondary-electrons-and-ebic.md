@@ -1,8 +1,8 @@
 ---
 title: Secondary electrons and EBIC
-subtitle: Chapter 7.10
+subtitle: Chapter 8.10
 numbering:
-  enumerator: "7.10.%s"
+  enumerator: "8.10.%s"
 ---
 
 ```{admonition} Work in progress

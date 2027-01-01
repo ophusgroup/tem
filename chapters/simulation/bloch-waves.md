@@ -1,8 +1,8 @@
 ---
 title: Bloch waves
-subtitle: Chapter 13.4
+subtitle: Chapter 3.3
 numbering:
-  enumerator: "13.4.%s"
+  enumerator: "3.3.%s"
 ---
 
 ```{admonition} Work in progress

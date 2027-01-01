@@ -1,8 +1,8 @@
 ---
 title: Motion correction and dose weighting
-subtitle: Chapter 11.3
+subtitle: Chapter 12.3
 numbering:
-  enumerator: "11.3.%s"
+  enumerator: "12.3.%s"
 ---
 
 ```{admonition} Work in progress

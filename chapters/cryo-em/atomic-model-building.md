@@ -1,8 +1,8 @@
 ---
 title: Atomic model building
-subtitle: Chapter 11.9
+subtitle: Chapter 12.9
 numbering:
-  enumerator: "11.9.%s"
+  enumerator: "12.9.%s"
 ---
 
 ```{admonition} Work in progress

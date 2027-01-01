@@ -1,8 +1,8 @@
 ---
 title: Spectrum imaging
-subtitle: Chapter 9.9
+subtitle: Chapter 10.9
 numbering:
-  enumerator: "9.9.%s"
+  enumerator: "10.9.%s"
 ---
 
 ```{admonition} Work in progress

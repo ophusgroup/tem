@@ -1,8 +1,8 @@
 ---
 title: Scanning nanobeam diffraction
-subtitle: Chapter 5.6
+subtitle: Chapter 6.6
 numbering:
-  enumerator: "5.6.%s"
+  enumerator: "6.6.%s"
 ---
 
 ```{admonition} Work in progress

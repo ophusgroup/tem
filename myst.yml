@@ -14,6 +14,8 @@ project:
   bibliography:
     - references.bib
   abbreviations:
+    DFT: density functional theory
+    IAM: independent atom model
     QM: quantum mechanics
     STEM: scanning transmission electron microscopy
     TEM: transmission electron microscopy
@@ -51,6 +53,19 @@ project:
         - file: chapters/microscope/monochromators-and-energy-filters.md
         - file: chapters/microscope/vacuum-stages-and-stability.md
         - file: chapters/microscope/microscope-alignment.md
+    - title: Simulation
+      children:
+        - file: chapters/simulation/overview.md
+        - file: chapters/simulation/atoms-and-potentials.md
+        - file: chapters/simulation/bloch-waves.md
+        - file: chapters/simulation/multislice.md
+        - file: chapters/simulation/frozen-phonons.md
+        - file: chapters/simulation/simulating-hrtem-images.md
+        - file: chapters/simulation/simulating-stem-and-diffraction.md
+        - file: chapters/simulation/prism.md
+        - file: chapters/simulation/spectroscopy-simulation.md
+        - file: chapters/simulation/simulation-accuracy.md
+        - file: chapters/simulation/codes.md
     - title: Detectors
       children:
         - file: chapters/detectors/electron-detection.md
@@ -167,19 +182,7 @@ project:
         - file: chapters/in-situ/in-situ-beam-effects.md
         - file: chapters/in-situ/fast-imaging.md
         - file: chapters/in-situ/ultrafast-electron-microscopy.md
-    # Computation
-    - title: Simulation
-      children:
-        - file: chapters/simulation/image-simulation.md
-        - file: chapters/simulation/atoms-and-potentials.md
-        - file: chapters/simulation/multislice.md
-        - file: chapters/simulation/bloch-waves.md
-        - file: chapters/simulation/frozen-phonons.md
-        - file: chapters/simulation/simulating-hrtem-images.md
-        - file: chapters/simulation/simulating-stem-and-diffraction.md
-        - file: chapters/simulation/prism.md
-        - file: chapters/simulation/spectroscopy-simulation.md
-        - file: chapters/simulation/simulation-accuracy.md
+    # Analysis
     - title: Data analysis
       children:
         - file: chapters/data-analysis/noise-and-statistics.md
@@ -196,6 +199,8 @@ project:
     # Tests the site; still at /chapters/sample/ but not in the sidebar
     - file: chapters/sample.md
       hidden: true
+    # Back matter
+    - file: constants.md
     - file: acknowledgments.md
 site:
   # book-theme v1.4.1, pinned: v2 (Nov 2026) changed the bundle layout that

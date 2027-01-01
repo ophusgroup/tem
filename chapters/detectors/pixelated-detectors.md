@@ -1,8 +1,8 @@
 ---
 title: Pixelated detectors
-subtitle: Chapter 3.7
+subtitle: Chapter 4.7
 numbering:
-  enumerator: "3.7.%s"
+  enumerator: "4.7.%s"
 ---
 
 ```{admonition} Work in progress

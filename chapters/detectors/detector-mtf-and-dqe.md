@@ -1,8 +1,8 @@
 ---
 title: Detector MTF and DQE
-subtitle: Chapter 3.2
+subtitle: Chapter 4.2
 numbering:
-  enumerator: "3.2.%s"
+  enumerator: "4.2.%s"
 ---
 
 ```{admonition} Work in progress

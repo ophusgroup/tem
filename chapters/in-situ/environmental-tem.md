@@ -1,8 +1,8 @@
 ---
 title: Gas cells and environmental TEM
-subtitle: Chapter 12.7
+subtitle: Chapter 13.7
 numbering:
-  enumerator: "12.7.%s"
+  enumerator: "13.7.%s"
 ---
 
 ```{admonition} Work in progress

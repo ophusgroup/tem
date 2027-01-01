@@ -1,8 +1,8 @@
 ---
 title: Strain mapping
-subtitle: Chapter 5.8
+subtitle: Chapter 6.8
 numbering:
-  enumerator: "5.8.%s"
+  enumerator: "6.8.%s"
 ---
 
 ```{admonition} Work in progress

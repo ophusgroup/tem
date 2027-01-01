@@ -1,8 +1,8 @@
 ---
 title: Energy-filtered TEM
-subtitle: Chapter 9.10
+subtitle: Chapter 10.10
 numbering:
-  enumerator: "9.10.%s"
+  enumerator: "10.10.%s"
 ---
 
 ```{admonition} Work in progress

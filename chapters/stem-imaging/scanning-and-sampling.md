@@ -1,8 +1,8 @@
 ---
 title: Scanning and sampling
-subtitle: Chapter 7.2
+subtitle: Chapter 8.2
 numbering:
-  enumerator: "7.2.%s"
+  enumerator: "8.2.%s"
 ---
 
 ```{admonition} Work in progress

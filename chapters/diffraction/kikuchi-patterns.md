@@ -1,8 +1,8 @@
 ---
 title: Kikuchi patterns
-subtitle: Chapter 5.3
+subtitle: Chapter 6.3
 numbering:
-  enumerator: "5.3.%s"
+  enumerator: "6.3.%s"
 ---
 
 ```{admonition} Work in progress

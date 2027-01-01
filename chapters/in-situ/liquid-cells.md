@@ -1,8 +1,8 @@
 ---
 title: Liquid cells
-subtitle: Chapter 12.6
+subtitle: Chapter 13.6
 numbering:
-  enumerator: "12.6.%s"
+  enumerator: "13.6.%s"
 ---
 
 ```{admonition} Work in progress

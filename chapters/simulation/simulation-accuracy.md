@@ -1,8 +1,8 @@
 ---
 title: Simulation accuracy
-subtitle: Chapter 13.10
+subtitle: Chapter 3.10
 numbering:
-  enumerator: "13.10.%s"
+  enumerator: "3.10.%s"
 ---
 
 ```{admonition} Work in progress

@@ -1,8 +1,8 @@
 ---
 title: Core-loss EELS
-subtitle: Chapter 9.5
+subtitle: Chapter 10.5
 numbering:
-  enumerator: "9.5.%s"
+  enumerator: "10.5.%s"
 ---
 
 ```{admonition} Work in progress

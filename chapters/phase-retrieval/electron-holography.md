@@ -1,8 +1,8 @@
 ---
 title: Electron holography
-subtitle: Chapter 8.8
+subtitle: Chapter 9.8
 numbering:
-  enumerator: "8.8.%s"
+  enumerator: "9.8.%s"
 ---
 
 ```{admonition} Work in progress

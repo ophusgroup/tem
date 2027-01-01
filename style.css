@@ -246,6 +246,20 @@ article.article h3 {
   font-size: calc(var(--tem-body-size) * 1.2);
   line-height: 1.32;
 }
+/* Extra space above section headings, on top of the 20px article grid gap.
+   A subsection heading directly under a section heading gets none.
+   The theme sets margin-top: 0 !important on everything in the grid. */
+article.article > h2 {
+  margin-top: 1.5rem !important;
+}
+article.article > h3,
+article.article > h4 {
+  margin-top: 1rem !important;
+}
+article.article > h2 + h3,
+article.article > h3 + h4 {
+  margin-top: 0 !important;
+}
 
 /* Wide / Focus reading mode on desktop (toggled via Aa menu):
    Hide the pinned left TOC sidebar and right outline, show the hamburger
@@ -542,20 +556,53 @@ button.myst-search-bar:hover {
 }
 
 /* ---------- Code blocks & inline code ----------
-   book-theme leaves `pre` at overflow-x: visible, so one long line pushes
-   the whole page sideways on narrow screens. Scroll inside the block
-   instead, and never let it widen the article. */
+   book-theme renders a .myst-code wrapper around .myst-code-body > pre (with
+   inline padding: 0 on <pre>). Put the single clean frame & surface on
+   .myst-code with generous inner padding on .myst-code-body instead of
+   drawing a tight 0-padding border right against <pre>'s text. */
 article pre {
   max-width: 100%;
   overflow-x: auto;
+  padding: 0.9rem 1.15rem;
   font-family: var(--tem-font-mono);
-  font-size: 0.85em;
-  line-height: 1.55;
-  border-radius: 0.5rem;
-  border: 1px solid var(--tem-border);
+  font-size: 0.86rem;
+  line-height: 1.58;
+  border-radius: 0.55rem;
+  border: 1px solid var(--tem-border-strong);
+  background-color: var(--tem-surface);
 }
-html.dark article pre {
+article .myst-code {
   background-color: var(--tem-surface) !important;
+  border: 1px solid var(--tem-border-strong) !important;
+  border-radius: 0.55rem !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+article .myst-code-body {
+  padding: 0.95rem 1.15rem !important;
+  background: transparent !important;
+}
+article .myst-code pre {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  overflow-x: visible;
+}
+article .myst-code .myst-code-copy-icon {
+  top: 0.5rem;
+  right: 0.5rem;
+}
+/* phones: wrap long lines instead of scrolling sideways */
+@media (max-width: 639px) {
+  article pre,
+  article pre code {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+  }
 }
 article code,
 pre code {
@@ -1225,4 +1272,14 @@ article img.msc-wip {
 html.dark img.msc-wip-light,
 html:not(.dark) img.msc-wip-dark {
   display: none;
+}
+
+/* Constants and units: one click on a number selects all of it for copying,
+   including the exponent. */
+#tab-constants td code,
+#tab-unit-conversions td code {
+  -webkit-user-select: all;
+  user-select: all;
+  white-space: nowrap;
+  color: var(--tem-text);
 }

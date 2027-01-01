@@ -1,8 +1,8 @@
 ---
 title: Reciprocity
-subtitle: Chapter 7.3
+subtitle: Chapter 8.3
 numbering:
-  enumerator: "7.3.%s"
+  enumerator: "8.3.%s"
 ---
 
 ```{admonition} Work in progress

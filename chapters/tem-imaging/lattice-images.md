@@ -1,8 +1,8 @@
 ---
 title: Lattice images
-subtitle: Chapter 6.8
+subtitle: Chapter 7.8
 numbering:
-  enumerator: "6.8.%s"
+  enumerator: "7.8.%s"
 ---
 
 ```{admonition} Work in progress

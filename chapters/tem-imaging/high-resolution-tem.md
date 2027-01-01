@@ -1,8 +1,8 @@
 ---
 title: High-resolution TEM
-subtitle: Chapter 6.6
+subtitle: Chapter 7.6
 numbering:
-  enumerator: "6.6.%s"
+  enumerator: "7.6.%s"
 ---
 
 ```{admonition} Work in progress

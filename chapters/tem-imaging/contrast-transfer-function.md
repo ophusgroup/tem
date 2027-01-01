@@ -1,8 +1,8 @@
 ---
 title: Phase contrast and CTF
-subtitle: Chapter 6.5
+subtitle: Chapter 7.5
 numbering:
-  enumerator: "6.5.%s"
+  enumerator: "7.5.%s"
 ---
 
 ```{admonition} Work in progress

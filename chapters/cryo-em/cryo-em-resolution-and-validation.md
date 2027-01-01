@@ -1,8 +1,8 @@
 ---
 title: Cryo-EM resolution and validation
-subtitle: Chapter 11.8
+subtitle: Chapter 12.8
 numbering:
-  enumerator: "11.8.%s"
+  enumerator: "12.8.%s"
 ---
 
 ```{admonition} Work in progress

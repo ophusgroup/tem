@@ -1,8 +1,8 @@
 ---
 title: STEM and diffraction simulation
-subtitle: Chapter 13.7
+subtitle: Chapter 3.7
 numbering:
-  enumerator: "13.7.%s"
+  enumerator: "3.7.%s"
 ---
 
 ```{admonition} Work in progress

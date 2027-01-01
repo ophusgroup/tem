@@ -1,8 +1,8 @@
 ---
 title: In situ cooling
-subtitle: Chapter 12.3
+subtitle: Chapter 13.3
 numbering:
-  enumerator: "12.3.%s"
+  enumerator: "13.3.%s"
 ---
 
 ```{admonition} Work in progress

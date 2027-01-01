@@ -1,8 +1,8 @@
 ---
 title: Subtomogram averaging
-subtitle: Chapter 11.12
+subtitle: Chapter 12.12
 numbering:
-  enumerator: "11.12.%s"
+  enumerator: "12.12.%s"
 ---
 
 ```{admonition} Work in progress

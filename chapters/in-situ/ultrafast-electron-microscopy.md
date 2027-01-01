@@ -1,8 +1,8 @@
 ---
 title: Ultrafast electron microscopy
-subtitle: Chapter 12.10
+subtitle: Chapter 13.10
 numbering:
-  enumerator: "12.10.%s"
+  enumerator: "13.10.%s"
 ---
 
 ```{admonition} Work in progress

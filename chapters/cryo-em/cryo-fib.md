@@ -1,8 +1,8 @@
 ---
 title: Cryo-FIB
-subtitle: Chapter 11.10
+subtitle: Chapter 12.10
 numbering:
-  enumerator: "11.10.%s"
+  enumerator: "12.10.%s"
 ---
 
 ```{admonition} Work in progress

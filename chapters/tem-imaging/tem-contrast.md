@@ -1,8 +1,8 @@
 ---
 title: TEM contrast
-subtitle: Chapter 6.1
+subtitle: Chapter 7.1
 numbering:
-  enumerator: "6.1.%s"
+  enumerator: "7.1.%s"
 ---
 
 ```{admonition} Work in progress

@@ -1,8 +1,8 @@
 ---
 title: EELS fine structure
-subtitle: Chapter 9.6
+subtitle: Chapter 10.6
 numbering:
-  enumerator: "9.6.%s"
+  enumerator: "10.6.%s"
 ---
 
 ```{admonition} Work in progress

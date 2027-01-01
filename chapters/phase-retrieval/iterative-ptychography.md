@@ -1,8 +1,8 @@
 ---
 title: Iterative ptychography
-subtitle: Chapter 8.5
+subtitle: Chapter 9.5
 numbering:
-  enumerator: "8.5.%s"
+  enumerator: "9.5.%s"
 ---
 
 ```{admonition} Work in progress

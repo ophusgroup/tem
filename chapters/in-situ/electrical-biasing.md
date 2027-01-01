@@ -1,8 +1,8 @@
 ---
 title: Electrical biasing
-subtitle: Chapter 12.4
+subtitle: Chapter 13.4
 numbering:
-  enumerator: "12.4.%s"
+  enumerator: "13.4.%s"
 ---
 
 ```{admonition} Work in progress

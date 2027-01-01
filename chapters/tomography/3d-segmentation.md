@@ -1,8 +1,8 @@
 ---
 title: 3D segmentation
-subtitle: Chapter 10.8
+subtitle: Chapter 11.8
 numbering:
-  enumerator: "10.8.%s"
+  enumerator: "11.8.%s"
 ---
 
 ```{admonition} Work in progress

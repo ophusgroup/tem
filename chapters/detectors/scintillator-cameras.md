@@ -1,8 +1,8 @@
 ---
 title: Scintillator cameras
-subtitle: Chapter 3.3
+subtitle: Chapter 4.3
 numbering:
-  enumerator: "3.3.%s"
+  enumerator: "4.3.%s"
 ---
 
 ```{admonition} Work in progress

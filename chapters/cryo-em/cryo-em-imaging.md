@@ -1,8 +1,8 @@
 ---
 title: Cryo-EM imaging
-subtitle: Chapter 11.2
+subtitle: Chapter 12.2
 numbering:
-  enumerator: "11.2.%s"
+  enumerator: "12.2.%s"
 ---
 
 ```{admonition} Work in progress

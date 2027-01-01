@@ -1,8 +1,8 @@
 ---
 title: Electron channeling
-subtitle: Chapter 7.6
+subtitle: Chapter 8.6
 numbering:
-  enumerator: "7.6.%s"
+  enumerator: "8.6.%s"
 ---
 
 ```{admonition} Work in progress

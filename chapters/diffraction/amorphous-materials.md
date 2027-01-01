@@ -1,8 +1,8 @@
 ---
 title: Amorphous materials
-subtitle: Chapter 5.9
+subtitle: Chapter 6.9
 numbering:
-  enumerator: "5.9.%s"
+  enumerator: "6.9.%s"
 ---
 
 ```{admonition} Work in progress

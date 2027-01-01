@@ -1,8 +1,8 @@
 ---
 title: X-ray spectroscopy (XEDS)
-subtitle: Chapter 9.1
+subtitle: Chapter 10.1
 numbering:
-  enumerator: "9.1.%s"
+  enumerator: "10.1.%s"
 ---
 
 ```{admonition} Work in progress

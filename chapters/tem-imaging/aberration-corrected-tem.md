@@ -1,8 +1,8 @@
 ---
 title: Aberration-corrected TEM
-subtitle: Chapter 6.7
+subtitle: Chapter 7.7
 numbering:
-  enumerator: "6.7.%s"
+  enumerator: "7.7.%s"
 ---
 
 ```{admonition} Work in progress

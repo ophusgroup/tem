@@ -1,8 +1,8 @@
 ---
 title: Particle picking and 2D classification
-subtitle: Chapter 11.5
+subtitle: Chapter 12.5
 numbering:
-  enumerator: "11.5.%s"
+  enumerator: "12.5.%s"
 ---
 
 ```{admonition} Work in progress

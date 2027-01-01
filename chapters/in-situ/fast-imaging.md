@@ -1,8 +1,8 @@
 ---
 title: Fast imaging
-subtitle: Chapter 12.9
+subtitle: Chapter 13.9
 numbering:
-  enumerator: "12.9.%s"
+  enumerator: "13.9.%s"
 ---
 
 ```{admonition} Work in progress

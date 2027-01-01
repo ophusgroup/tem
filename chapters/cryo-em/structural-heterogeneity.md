@@ -1,8 +1,8 @@
 ---
 title: Structural heterogeneity
-subtitle: Chapter 11.7
+subtitle: Chapter 12.7
 numbering:
-  enumerator: "11.7.%s"
+  enumerator: "12.7.%s"
 ---
 
 ```{admonition} Work in progress

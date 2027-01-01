@@ -1,8 +1,8 @@
 ---
 title: Spectrometers and X-ray detectors
-subtitle: Chapter 3.8
+subtitle: Chapter 4.8
 numbering:
-  enumerator: "3.8.%s"
+  enumerator: "4.8.%s"
 ---
 
 ```{admonition} Work in progress

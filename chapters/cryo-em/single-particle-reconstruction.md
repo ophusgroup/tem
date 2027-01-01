@@ -1,8 +1,8 @@
 ---
 title: Single-particle reconstruction
-subtitle: Chapter 11.6
+subtitle: Chapter 12.6
 numbering:
-  enumerator: "11.6.%s"
+  enumerator: "12.6.%s"
 ---
 
 ```{admonition} Work in progress

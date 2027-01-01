@@ -1,8 +1,8 @@
 ---
 title: Virtual detectors
-subtitle: Chapter 7.7
+subtitle: Chapter 8.7
 numbering:
-  enumerator: "7.7.%s"
+  enumerator: "8.7.%s"
 ---
 
 ```{admonition} Work in progress

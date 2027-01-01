@@ -1,8 +1,8 @@
 ---
 title: Cathodoluminescence
-subtitle: Chapter 9.7
+subtitle: Chapter 10.7
 numbering:
-  enumerator: "9.7.%s"
+  enumerator: "10.7.%s"
 ---
 
 ```{admonition} Work in progress

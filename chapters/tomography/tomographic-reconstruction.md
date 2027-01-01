@@ -1,8 +1,8 @@
 ---
 title: Tomographic reconstruction
-subtitle: Chapter 10.4
+subtitle: Chapter 11.4
 numbering:
-  enumerator: "10.4.%s"
+  enumerator: "11.4.%s"
 ---
 
 ```{admonition} Work in progress
