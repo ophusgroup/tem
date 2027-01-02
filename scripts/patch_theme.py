@@ -729,6 +729,31 @@ def main():
             total += n
             print(f"patched build/index.js (head + runtime, {n} site)")
 
+    # Link previews (Slack, etc.) show "ITEM - Multislice". The browser tab keeps
+    # the page name first, because narrow tabs cut off the end.
+    og_targets = [server_bundle] + sorted(
+        glob.glob(os.path.join(THEME, "public", "build", "_shared", "chunk-*.js"))
+    )
+    og_pat = re.compile(r'(property:"og:title",content:\w+)\}')
+    og_patched = 0
+    og_done = False
+    for path in og_targets:
+        with open(path) as f:
+            src = f.read()
+        og_done = og_done or 'property:"og:title",content:' in src
+        new_src, n = og_pat.subn(r'\1.replace(/^(.*) - (.*)$/,"$2 - $1")}', src)
+        if n:
+            with open(path, "w") as f:
+                f.write(new_src)
+            og_patched += n
+            total += n
+    if og_patched:
+        print(f"patched link preview titles ({og_patched} sites)")
+    elif og_done:
+        print("already patched: link preview titles")
+    else:
+        sys.exit("link preview title not found; theme version changed?")
+
     # Rename the patched entry + manifest so browsers that cached the stock
     # bundles (1-year immutable) fetch the patched versions.
     pub = os.path.join(THEME, "public", "build")
